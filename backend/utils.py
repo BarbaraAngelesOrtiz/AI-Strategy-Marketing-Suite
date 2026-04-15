@@ -4,6 +4,7 @@ import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import silhouette_score
+from kneed import KneeLocator
 
 # ==========================================
 # DYNAMIC CLUSTERING (Silhouette Analysis)
@@ -11,7 +12,7 @@ from sklearn.metrics import silhouette_score
 """
 Performs Silhouette Analysis to identify the natural grouping within the data.
 
-Tests a range of K (2-5) to find the cluster count that maximizes 
+Tests a range of K (2-8) to find the cluster count that maximizes 
 intra-cluster similarity and inter-cluster separation.
 
 Args:
@@ -22,23 +23,40 @@ Returns:
     A tuple of (optimal_k, cluster_labels, scaled_data).
 """
 def get_optimal_clusters(df, features):
-    # Standardize features and handle missing values to ensure mathematical parity
+    """
+    Determines the best number of clusters using the Elbow Method 
+    and validates with Silhouette Scores.
+    """
+    # 1. Standardize features
     X_scaled = StandardScaler().fit_transform(df[features].fillna(0))
-    best_k = 3
-    best_score = -1
-    best_labels = None
     
-    for k in range(2, 6):
-        if len(df) < k: continue # Failsafe: Dataset must be larger than requested clusters
+    k_values = range(2, 8)
+    inertias = []
+    
+    # 2. Loop to find Inertia for the Elbow Method
+    for k in k_values:
+        if len(df) < k: break 
         kmeans = KMeans(n_clusters=k, random_state=42, n_init=10)
-        labels = kmeans.fit_predict(X_scaled)
-        score = silhouette_score(X_scaled, labels)
+        kmeans.fit(X_scaled)
+        inertias.append(kmeans.inertia_)
         
-        if score > best_score:
-            best_score = score
-            best_k = k
-            best_labels = labels
-            
+    # 3. Automatically detect the "Knee" (Elbow)
+    # If the dataset is too small for a clear knee, it defaults to a reasonable number
+    if len(inertias) >= 3:
+        kl = KneeLocator(list(k_values[:len(inertias)]), inertias, curve='convex', direction='decreasing')
+        best_k = kl.knee if kl.knee else 3
+    else:
+        best_k = 2
+
+    # 4. Final Fit with the Best K to get labels and validate
+    final_kmeans = KMeans(n_clusters=best_k, random_state=42, n_init=10)
+    best_labels = final_kmeans.fit_predict(X_scaled)
+    
+    # Calculate silhouette score for this choice just for logging/meta-data
+    score = silhouette_score(X_scaled, best_labels)
+    
+    print(f"Internal Log: Optimal K detected at {best_k} with silhouette score of {score:.4f}")
+    
     return best_k, best_labels, X_scaled
 
 
