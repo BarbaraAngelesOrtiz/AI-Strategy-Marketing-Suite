@@ -55,8 +55,6 @@ def get_optimal_clusters(df, features):
     # Calculate silhouette score for this choice just for logging/meta-data
     score = silhouette_score(X_scaled, best_labels)
     
-    print(f"Internal Log: Optimal K detected at {best_k} with silhouette score of {score:.4f}")
-    
     return best_k, best_labels, X_scaled
 
 
