@@ -70,7 +70,11 @@ export default function SparkStudio() {
 
     try {
       // CLEAN API CALL: Directly sends the unified formData object
-      const response = await fetch("http://localhost:8000/api/spark-studio", {
+      // This tells Vite to use localhost when you test on your computer, 
+      // but to use your Hugging Face URL when it runs on Vercel!
+      const API_BASE_URL = import.meta.env.VITE_API_URL;
+
+      const response = await fetch(`${API_BASE_URL}/api/spark-studio`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

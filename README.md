@@ -20,15 +20,15 @@ The platform is split into two specialized modules:
 
 ## Tech Stack
 
-The project utilizes a modern, split-architecture full-stack design:
+The project utilizes a modern, split-architecture full-stack design separated into distinct `/frontend` and `/backend` directories:
 
-**Frontend**
+**Frontend (inside `/frontend`)**
 *   **React 18** & **Vite**
 *   **TypeScript** for robust typing.
 *   **Tailwind CSS** & **Lucide React** for modern, responsive glassmorphic UI design.
 *   **Recharts** for intuitive data visualization.
 
-**Backend**
+**Backend (inside `/backend`)**
 *   **FastAPI** for high-performance, asynchronous REST API endpoints.
 *   **SQLModel / SQLite** (`campaigns.db`) for lightweight, structured campaign storage.
 *   **Python AI Stack:**
@@ -36,6 +36,11 @@ The project utilizes a modern, split-architecture full-stack design:
     *   **Groq (Llama 4):** Lightning-fast data summarization and persona naming.
     *   **Hugging Face (FLUX.1):** High-quality text-to-image generation.
 *   **Data Science Stack:** **Pandas**, **Scikit-learn** (KMeans/Silhouette Analysis), **Matplotlib/Seaborn** for behavioral clustering and PCA mapping.
+
+**Deployment & CI/CD**
+*   **Vercel:** Edge-network hosting for the React frontend with continuous integration.
+*   **Hugging Face Spaces (Docker):** Cloud container hosting for the FastAPI backend, deployed via the built-in `backend/Dockerfile`.
+*   **GitHub Actions / Native CI/CD:** Automated deployment pipelines ensure that pushing to the `main` branch updates both the Vercel frontend and Hugging Face Spaces backend simultaneously.
 
 ## Architecture Overview
 
@@ -47,6 +52,16 @@ The project utilizes a modern, split-architecture full-stack design:
    - If visual generation is requested, the backend parses the Gemini output for a strict image prompt and invokes the **Hugging Face Inference Client** to generate an image via FLUX.1.
 4. The backend securely saves the campaign to the local **SQLite database** and returns the enriched data, generated copy, and base64-encoded image back to the frontend for display.
 
+## Cloud Deployment & CI/CD
+
+Campaign Copilot utilizes a fully automated, split-architecture deployment pipeline:
+
+1.  **Frontend (Vercel):** The React application is deployed on Vercel. Pushes to the GitHub `main` branch automatically trigger a new Vite build. The frontend uses a dynamic environment variable (`VITE_API_URL`) to seamlessly route requests to the live backend.
+2.  **Backend (Hugging Face Spaces):** The FastAPI server is containerized using Docker and hosted on Hugging Face Spaces. The repository utilizes the `backend/Dockerfile` to build the Python backend automatically upon every GitHub push.
+3.  **CORS & Security:** The backend explicitly whitelists the frontend URL via FastAPI's CORSMiddleware, ensuring secure cross-origin resource sharing.
+
 ## Getting Started
 
-Ready to launch? Head over to [SETUP.md](./SETUP.md) for detailed instructions on starting the local development environment, and make sure to read the [API_SETUP_GUIDE.md](./API_SETUP_GUIDE.md) to obtain the required free access tokens for the AI models.
+**Live Demo:** [https://campaign-copilot-rho.vercel.app/]
+
+Ready to run this locally? Head over to [SETUP.md](./SETUP.md) for detailed instructions on starting the local development environment, and make sure to read the [API_SETUP_GUIDE.md](./API_SETUP_GUIDE.md) to obtain the required free access tokens for the AI models.

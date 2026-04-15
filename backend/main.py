@@ -40,7 +40,10 @@ app = FastAPI()
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 genai.configure(api_key=GEMINI_KEY) # Your Gemini Key
-hf_client = InferenceClient(api_key=HF_KEY)
+hf_client = InferenceClient(
+    provider="hf-inference", 
+    token=HF_KEY
+)
 
 @app.on_event("startup")
 def on_startup():

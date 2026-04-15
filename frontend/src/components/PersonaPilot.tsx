@@ -56,7 +56,9 @@ export default function PersonaPilot() {
     if (!formData.csvData) return alert("Please upload a CSV dataset first.");
     setIsAnalyzing(true);
     try {
-      const res = await fetch("http://localhost:8000/api/persona-pilot/analyze", {
+      const API_BASE_URL = import.meta.env.VITE_API_URL;
+
+      const res = await fetch(`${API_BASE_URL}/api/persona-pilot/analyze`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ csvData: formData.csvData }),
@@ -92,7 +94,11 @@ export default function PersonaPilot() {
   const handleGenerate = async () => {
     setIsGenerating(true);
     try {
-      const response = await fetch("http://localhost:8000/api/persona-pilot/generate", {
+      // This tells Vite to use localhost when you test on your computer, 
+      // but to use your Hugging Face URL when it runs on Vercel!
+      const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
+      const response = await fetch(`${API_BASE_URL}/api/persona-pilot/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
@@ -322,7 +328,7 @@ export default function PersonaPilot() {
 
             {/* Final Execution Trigger */}
             <button onClick={handleGenerate} disabled={isGenerating} className="w-full py-4 rounded-xl text-white font-black uppercase tracking-widest bg-indigo-600 hover:bg-indigo-700 shadow-xl flex items-center justify-center gap-3 active:scale-95 transition-transform disabled:opacity-50">
-              {isGenerating ? <Zap className="animate-spin" /> : <Zap size={20} />} {isGenerating ? 'ANALYZING...' : 'GENERATE CAMPAIGN'}
+              {isGenerating ? <Zap className="animate-spin" /> : <Zap size={20} />} {isGenerating ? 'GENERATING...' : 'GENERATE CAMPAIGN'}
             </button>
           </div>
         </div>
@@ -385,12 +391,12 @@ export default function PersonaPilot() {
                 </button>
               </div>
 
-              <img src={creativeImage} className="w-full rounded-[2rem] shadow-2xl ring-8 ring-white/50" alt="Generated Campaign Visual" />
+              <img src={creativeImage} className="w-full rounded-[2rem] shadow-2xl ring-8 ring-white/50 mb-10" alt="Generated Campaign Visual" />
             </div>
           )}
 
           {/* Strategic Markdown Output */}
-          <div className="prose prose-indigo prose-lg max-w-none">
+          <div className="prose prose-indigo prose-lg max-w-none mt-4">
             <ReactMarkdown>{generatedContent}</ReactMarkdown>
           </div>
         </div>
