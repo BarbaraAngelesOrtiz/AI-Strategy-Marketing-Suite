@@ -1,0 +1,16 @@
+customer_value,engagement_score,segment,customer_id
+150,75,Premium,C001
+45,30,Basic,C002
+200,90,Premium,C003
+80,55,Standard,C004
+120,70,Standard,C005
+250,95,Premium,C006
+35,25,Basic,C007
+90,60,Standard,C008
+180,85,Premium,C009
+60,40,Basic,C010
+140,75,Standard,C011
+220,92,Premium,C012
+50,35,Basic,C013
+110,65,Standard,C014
+190,88,Premium,C015

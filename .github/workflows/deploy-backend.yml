@@ -1,0 +1,27 @@
+name: Sync to Hugging Face Hub
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - 'README.md'    # Now it watches for YAML changes!
+      - 'Dockerfile'   # Now it watches for Docker changes!
+  workflow_dispatch:    # THIS adds a manual "Run" button to GitHub!
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Push to Hub
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        # Replace YOUR_USERNAME and YOUR_SPACE_NAME below
+        run: |
+          git config --global user.email "padmanabhan.sheetal@gmail.com"
+          git config --global user.name "Sheetal Padmanabhan"
+          git subtree split --prefix backend -b deploy
+          git push --force https://sheetalp:$HF_TOKEN@huggingface.co/spaces/sheetalp/campaign-copilot-web deploy:main
