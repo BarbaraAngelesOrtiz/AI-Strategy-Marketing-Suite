@@ -9,7 +9,7 @@ import pandas as pd
 import numpy as np
 from sklearn.decomposition import PCA
 import matplotlib
-matplotlib.use('Agg') # Essential for headless server environments
+matplotlib.use('Agg') 
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -18,47 +18,43 @@ from dotenv import load_dotenv
 from models import Campaign, SQLModel
 from utils import get_optimal_clusters, get_format_rules
 
-# Environment & Configuration
+# Load Environment
 load_dotenv(override=True)
 
-# Securely retrieve keys from the .env vault
 GEMINI_KEY = os.getenv("GEMINI_API_KEY")
 HF_KEY = os.getenv("HF_API_KEY")
 GROQ_KEY = os.getenv("GROQ_API_KEY")
 
-# Model identifiers pulled from environment with reliable fallbacks
-MODEL_GEMINI = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-MODEL_LLAMA = os.getenv("GROQ_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
+# Masked Boot Log
+if GEMINI_KEY:
+    print(f"🚀 CAMPAIGN BUILDER SYSTEM BOOT: Gemini Key Active -> {GEMINI_KEY[:4]}...{GEMINI_KEY[-4:]}")
+
+MODEL_GEMINI = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
+MODEL_LLAMA = os.getenv("GROQ_MODEL", "meta-llama/llama-3.3-70b-versatile")
 MODEL_FLUX = os.getenv("FLUX_MODEL", "black-forest-labs/FLUX.1-schnell")
 
-# DATABASE & CLIENT INITIALIZATION
-
-sqlite_url = "sqlite:///campaigns.db"
+# Database Initialization
+sqlite_url = "sqlite:///campaigns.db" # Renamed DB for consistency
 engine = create_engine(sqlite_url, connect_args={"check_same_thread": False})
 
-app = FastAPI()
+app = FastAPI(title="CampaignBuilder API")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
-genai.configure(api_key=GEMINI_KEY) # Your Gemini Key
-hf_client = InferenceClient(
-    provider="hf-inference", 
-    token=HF_KEY
-)
+genai.configure(api_key=GEMINI_KEY)
+hf_client = InferenceClient(provider="hf-inference", token=HF_KEY)
 
 @app.on_event("startup")
 def on_startup():
     SQLModel.metadata.create_all(engine)
 
-
 # ==========================================
-# PERSONA PILOT ENDPOINTS 
+# 1. AUDIENCE INTELLIGENCE ENDPOINT 
 # ==========================================
-
-@app.post("/api/persona-pilot/analyze")
+@app.post("/api/persona/analyze")
 def analyze_persona_data(data: dict):
     """
     Analyzes uploaded CSV data to identify behavioral clusters.
-    Returns generated persona names, descriptions, and a PCA visualization.
+    Used by CampaignBuilder to power 'Data-Driven' mode.
     """
     temp_groq_client = Groq(api_key=GROQ_KEY)
     
@@ -67,11 +63,11 @@ def analyze_persona_data(data: dict):
         df = pd.read_csv(csv_io)
         features = df.select_dtypes(include=[np.number]).columns.tolist()
         
-        # Identify optimal grouping using Silhouette Analysis
+        # Silhouette Analysis
         best_k, clusters, X_scaled = get_optimal_clusters(df, features)
         summary = df.groupby(clusters)[features].mean().to_string()
         
-        # Utilize Llama 4 via Groq to interpret the mathematical clusters into human personas
+        # Interpret mathematical clusters into human personas
         name_prompt = f"""
         Based on these {best_k} cluster averages, provide a JSON list of exactly {best_k} catchy persona names AND a short, 1-sentence behavioral description for each.
         Format EXACTLY like this:
@@ -93,8 +89,6 @@ def analyze_persona_data(data: dict):
         )
         persona_data = json.loads(res.choices[0].message.content).get("personas", [])
 
-        # Map the raw numeric clusters to the new AI-generated names
-        # We use a safe fallback just in case the AI generated fewer names than clusters
         cluster_names = []
         for cluster_id in clusters:
             if cluster_id < len(persona_data):
@@ -102,105 +96,84 @@ def analyze_persona_data(data: dict):
             else:
                 cluster_names.append(f"Segment {cluster_id}")
 
-        # # Principal Component Analysis (PCA) for 2D visualization\
+        # PCA Visualization
         pca = PCA(n_components=2)
         X_pca = pca.fit_transform(X_scaled)
         
         plt.figure(figsize=(8, 5))
         sns.scatterplot(x=X_pca[:,0], y=X_pca[:,1], hue=cluster_names, palette="viridis", s=100)
-        plt.title(f"Behavioral Segments (Optimal K={best_k})")
-        # Move the legend outside the chart so it doesn't cover up any data points
-        plt.legend(title="Personas", bbox_to_anchor=(1.05, 1), loc='upper left')
+        plt.title(f"CampaignBuilder Behavioral Segmentation (K={best_k})")
+        plt.legend(title="AI Personas", bbox_to_anchor=(1.05, 1), loc='upper left')
         
         buf = io.BytesIO()
         plt.savefig(buf, format="PNG", bbox_inches="tight")
         plt.close() 
         plot_base64 = base64.b64encode(buf.getvalue()).decode()
 
-        # ==========================================
-        # ENRICH THE ORIGINAL DATASET
-        # ==========================================
-        # Create a new column in the dataframe mapping the cluster ID to the AI Persona Name
+        # Enriched Dataset Generation
         df['Persona'] = [cluster_names[i] for i in clusters]
-        
-        # Convert the updated dataframe back to a CSV string
         enriched_csv_str = df.to_csv(index=False)
 
-        # Update the return statement to include the enriched_csv
         return {
             "personas": persona_data, 
             "cluster_map": f"data:image/png;base64,{plot_base64}",
-            "enriched_csv": enriched_csv_str  # <--- Added this line
+            "enriched_csv": enriched_csv_str  
         }
 
     except Exception as e:
-        print(f"Analysis Error: {e}")
+        print(f"CampaignBuilder Analysis Error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
-
-@app.post("/api/persona-pilot/generate", response_model=Campaign)
-def generate_pilot_strategy(campaign: Campaign):
-    """Strategic entry point for data-driven campaign generation."""
-    return run_campaign_logic(campaign, role="Growth Strategist")
+# ==========================================
+# 2. CAMPAIGNBUILDER ENDPOINT
+# ==========================================
+@app.post("/api/campaign-builder", response_model=Campaign)
+def campaign_builder_endpoint(campaign: Campaign):
+    """
+    Unified entry point for generating campaigns.
+    Handles both creative aesthetics and behavioral intelligence.
+    """
+    return run_campaign_logic(campaign, role="Creative Director & Growth Strategist")
 
 # ==========================================
-# SPARK STUDIO ENDPOINTS
-# ==========================================
-
-@app.post("/api/spark-studio", response_model=Campaign)
-def spark_studio_endpoint(campaign: Campaign):
-    """Creative entry point for high-conversion visual ad generation."""
-    return run_campaign_logic(campaign, role="Creative Director")
-
-# ==========================================
-# MASTER GENERATION ENGINE (Used by both UIs)
+# MASTER GENERATION ENGINE
 # ==========================================
 def run_campaign_logic(campaign: Campaign, role: str):
-    """
-    Unified engine that combines behavioral data, brand tone, and 
-    formatting rules to generate final copy and image prompts.
-    """
     try:
-
-        # DEFINE TONE INSTRUCTION
-        # Check if the user uploaded a custom tone guide
+        # TONE LOGIC
         if campaign.toneMode == "reference" and campaign.toneFileBase64:
             tone_instruction = "Ensure the tone matches the uploaded brand reference documentation perfectly."
         else:
             tone_instruction = f"Use a {campaign.tonePreset} brand voice."
 
-        # DEFINE COLOR INSTRUCTION
-        # Check if the user uploaded a brand color/aesthetic image
+        # COLOR LOGIC
         if campaign.colorMode == "reference" and campaign.colorImageBase64:
             color_instruction = "Apply the specific aesthetic, lighting, and color palette from the provided brand reference image."
         else:
             color_instruction = f"Apply a {campaign.colorPreset} aesthetic."
 
-        # Retrieve strict format constraints and target requirements
         actual_format, format_instructions, is_visual = get_format_rules(campaign.format)
 
-        # Personalize generation context if behavioral data is provided
+        # BEHAVIORAL INTELLIGENCE LOGIC
         clustering_context = ""
         if campaign.csvData:
             try:
                 csv_io = io.StringIO(campaign.csvData)
                 df = pd.read_csv(csv_io)
                 features = df.select_dtypes(include=[np.number]).columns.tolist()
-                
-                # Re-calculate optimal clusters to provide Gemini with specific trait insights
                 best_k, clusters, X_scaled = get_optimal_clusters(df, features)
                 summary = df.groupby(clusters)[features].mean().to_string()
                 
                 clustering_context = f"""
                 SCIENTIFIC BEHAVIORAL DATA:
-                We have clustered the user base into {best_k} statistical groups. Here are their average trait values:
+                We have clustered the user base into {best_k} statistical groups. Here are their trait averages:
                 {summary}
                 
-                CRITICAL INSTRUCTION: Analyze the '{campaign.targetAudience}' segment. Identify which of the statistical clusters best matches their name. Then, use those specific behavioral statistics to heavily personalize their pain points in the copy.
+                CRITICAL INSTRUCTION: Analyze the '{campaign.targetAudience}' segment. Use the statistical clusters to personalize the copy based on these specific behavioral metrics.
                 """
             except Exception: pass
 
-        # Orchestrate the master prompt for Gemini
+        # MASTER PROMPT
         prompt = f"""
         Act as a Senior {role}. Expert in {actual_format}. {tone_instruction}
         
@@ -208,56 +181,50 @@ def run_campaign_logic(campaign: Campaign, role: str):
         Target Audience Segment: {campaign.targetAudience}
         Goal: {campaign.strategicGoal}
         Occasion/Event: {campaign.occasion}
-        Theme/Insights/Description: {campaign.key_description}
+        Theme/Insights: {campaign.key_description}
         
         {clustering_context}
         
         RULES:
         {format_instructions}
-        - Start IMMEDIATELY with the copy. No intro fluff. 
-        - DO NOT write an essay, strategic rationale, or explanation. ONLY output the final marketing copy.
+        - Start IMMEDIATELY with the copy. No intro.
+        - Output ONLY the final marketing copy.
         """
 
-        # Integrate strict Image Prompt format
+        # IMAGE PROMPT LOGIC
         if is_visual:
+            scene_description = campaign.customImagePrompt.strip() if campaign.customImagePrompt and campaign.customImagePrompt.strip() else f"lifestyle photography tailored to {campaign.targetAudience}, celebrating {campaign.occasion}"
+
             prompt += f"""
             At the very end, write exactly:
-            IMAGE_PROMPT: [Cinematic commercial photography of {campaign.productName}. 
-            The background features elements relevant to the {campaign.targetAudience} audience and the {campaign.occasion} occasion in a high-quality lifestyle scene.
-            COLOR ART DIRECTION: {color_instruction}. Ensure the lighting and environment colors reflect this aesthetic perfectly.
-            TEXT OVERLAY: "{campaign.productName}" written in massive, bold, high-contrast white 3D typography.
-            CONTRAST SHIELD: Apply a soft dark vignette around the edges and a subtle shadow behind the text.
-            NO GIBBERISH. NO OTHER WORDS. ONLY "{campaign.productName}".]
+            IMAGE_PROMPT: [High-resolution, commercial photography for {campaign.productName}. 
+            The scene is a text-free composition featuring {scene_description}.
+            COLOR & ART DIRECTION: {color_instruction}.
+            CRITICAL: NO TEXT, LOGOS, OR WATERMARKS. Clean photographic canvas.]
             """
 
-        # Generate copy via Gemini
         model = genai.GenerativeModel(MODEL_GEMINI)
         response = model.generate_content(prompt)
         text_output = response.text
 
-        # Parse output for Image Generation
+        # IMAGE PARSING & GENERATION
         if is_visual:
             match = re.search(r"(?:\*\*|)?IMAGE_PROMPT(?:\*\*|)?\s*:\s*", text_output, re.IGNORECASE)
-            
             if match:
                 campaign.generated_copy = text_output[:match.start()].strip()
-                
                 raw_image_desc = text_output[match.end():].strip()
                 clean_image_desc = raw_image_desc.strip("[]").replace("**", "")
 
-                # Call FLUX image generation via HuggingFace
                 image = hf_client.text_to_image(clean_image_desc, model=MODEL_FLUX)
                 buffered = io.BytesIO()
                 image.save(buffered, format="JPEG")
                 campaign.image_url = f"data:image/jpeg;base64,{base64.b64encode(buffered.getvalue()).decode()}"
             else:
                 campaign.generated_copy = text_output.strip()
-                campaign.image_url = None
         else:
             campaign.generated_copy = text_output.strip()
-            campaign.image_url = None
 
-        # Persist the final campaign record to the database
+        # PERSISTENCE
         with Session(engine) as session:
             session.add(campaign)
             session.commit()
@@ -265,5 +232,5 @@ def run_campaign_logic(campaign: Campaign, role: str):
         return campaign
 
     except Exception as e:
-        print(f"CRITICAL ERROR: {e}")
+        print(f"CAMPAIGNBUILDER CRITICAL ERROR: {e}")
         raise HTTPException(status_code=500, detail=str(e))

@@ -1,65 +1,42 @@
-import { useState } from 'react';
-import { Zap } from 'lucide-react';
-import SparkStudio from './components/SparkStudio';
-import PersonaPilot from './components/PersonaPilot';
+import { Megaphone } from 'lucide-react';
+import CampaignBuilder from './components/CampaignBuilder';
 
-
-/**
- * Campaign Copilot: Root Application Component
- * * Acts as the primary layout wrapper and navigation controller. 
- * Manages the global state for switching between the 'Spark Studio' (Creative) 
- * and 'Persona Pilot' (Data-Driven) operational modes.
- */
-export default function CampaignCopilot() {
-  // --- State Configuration ---
-  // Tracks the active functional module within the main viewport
-  const [activeMode, setActiveMode] = useState<'spark' | 'pilot'>('spark');
-
+export default function App() {
   return (
     <div className="w-full min-h-screen flex flex-col relative font-sans overflow-hidden">
 
-      {/* --- 1. VISUAL BACKGROUND LAYER --- 
-          Implements a blurred glassmorphism aesthetic using a dark gradient 
-          overlay and localized blurring for high-contrast readability. */}
+      {/* --- BACKGROUND LAYER --- */}
       <div
-        // Changed blur-lg to blur-md here
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat blur-sm scale-105"
         style={{
-          backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.5)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop')`
+          backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.65)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop')`
         }}
       />
 
-      {/* --- 2. GLOBAL NAVIGATION BAR --- 
-          Contains the branding assets and the primary module toggle switch. */}
-      <nav className="bg-white/5 backdrop-blur-xl border-b border-white/10 px-8 py-4 flex items-center justify-between z-20">
+      {/* --- TOP NAVBAR --- */}
+      <nav className="bg-white/5 backdrop-blur-xl border-b border-white/10 px-8 py-5 flex items-center justify-between z-20">
+        <div className="flex items-center gap-4">
+          {/* Logo & Main Title */}
+          <div className="flex items-center gap-2">
+            <Megaphone className="text-blue-400 fill-blue-400/20" size={24} />
+            <h1 className="text-xl font-black text-white tracking-widest uppercase italic">
+              Campaign Copilot
+            </h1>
+          </div>
 
-        {/* Branding & Logo Section */}
-        <div className="flex items-center gap-2">
-          <Zap className="text-blue-400" size={24} />
-          <h1 className="text-xl font-black text-white tracking-widest uppercase italic">Campaign Copilot</h1>
-        </div>
-
-        {/* Module Switcher Tab System */}
-        <div className="flex bg-slate-900/50 p-1 rounded-xl border border-white/10">
-          <button
-            onClick={() => setActiveMode('spark')}
-            className={`px-6 py-2 rounded-lg text-xs font-black transition-all ${activeMode === 'spark' ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}`}
-          >
-            SPARK STUDIO
-          </button>
-          <button
-            onClick={() => setActiveMode('pilot')}
-            className={`px-6 py-2 rounded-lg text-xs font-black transition-all ${activeMode === 'pilot' ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}`}
-          >
-            PERSONA PILOT
-          </button>
+          {/* Tagline Divider & Text */}
+          <div className="hidden md:flex items-center gap-4">
+            <div className="h-4 w-[1px] bg-white/20"></div>
+            <p className="text-[10px] text-slate-400 font-bold italic tracking-tight uppercase opacity-80">
+              Where audience intelligence meets creative execution.
+            </p>
+          </div>
         </div>
       </nav>
 
-      {/* --- 3. DYNAMIC CONTENT VIEWPORT --- 
-          Conditionally renders the active module based on user selection. */}
+      {/* --- MAIN CONTENT --- */}
       <main className="flex-1 overflow-hidden relative z-10">
-        {activeMode === 'spark' ? <SparkStudio /> : <PersonaPilot />}
+        <CampaignBuilder />
       </main>
     </div>
   );
