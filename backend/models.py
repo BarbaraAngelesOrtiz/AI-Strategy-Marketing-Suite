@@ -3,19 +3,21 @@ from sqlmodel import Field, SQLModel
 """
 Data model for marketing campaigns.
 Synchronized with the React frontend formData structure to support 
-both Spark Studio (creative) and Persona Pilot (data-driven) modules.
+the unified Campaign Copilot single-screen flow.
 """
 class Campaign(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     
     # Core Campaign Metadata
     productName: str = Field(default="") 
-    key_description: str = Field(default="") # Maps to 'Data Insights' (Pilot) or 'Description' (Spark)
-    occasion: str = Field(default="")        # Campaign event (e.g., Black Friday) for Spark
-    strategicGoal: str = Field(default="")   # Business objective for Persona Pilot
-    targetAudience: str = Field(default="")  # Selected persona or target segment
-    format: str = Field(default="General") 
-    csvData: str | None = Field(default=None) # Raw data for behavioral clustering
+    csvData: str | None = Field(default=None) 
+    key_description: str = Field(default="") 
+    occasion: str = Field(default="")        
+    strategicGoal: str = Field(default="Conversion / Sales")   
+    targetAudience: str = Field(default="")  
+    format: str = Field(default="Social Media Ad (FB/IG)") 
+    textOverlay: str = Field(default="")     
+    customImagePrompt: str = Field(default="")
 
     # Brand & Aesthetic Logic
     toneMode: str = Field(default="preset")
@@ -27,6 +29,6 @@ class Campaign(SQLModel, table=True):
     colorPreset: str = Field(default="Vibrant & Modern")
     colorImageBase64: str | None = Field(default=None)
 
-    # AI Generarted Output
+    # AI Generated Output
     generated_copy: str | None = Field(default=None)
     image_url: str | None = Field(default=None)

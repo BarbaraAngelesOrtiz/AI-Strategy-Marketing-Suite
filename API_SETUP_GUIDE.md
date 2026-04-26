@@ -7,7 +7,7 @@ Follow these step-by-step instructions to get your keys.
 ---
 
 ## 1. Google Gemini API (Marketing Copy Generation)
-We utilize Google's Gemini Flash model to orchestrate the master marketing copy because of its fast inference speeds and large context window.
+We utilize Google's Gemini 2.5 Flash model to orchestrate the master marketing copy because of its fast inference speeds and large context window.
 
 1. Navigate to **[Google AI Studio](https://aistudio.google.com/)**.
 2. Sign in with your Google Workspace or standard Google account.
@@ -20,7 +20,7 @@ We utilize Google's Gemini Flash model to orchestrate the master marketing copy 
 ---
 
 ## 2. Groq API (High-Speed Data Summarization)
-We use Groq's integration of Meta's Llama models to analyze the mathematical clusters and rapidly synthesize "Persona Names" during the Persona Pilot workflow.
+We use Groq's integration of the Meta Llama 4 Scout 17B model to analyze the mathematical clusters and rapidly synthesize "Persona Names" during the Step 1: Strategy & Audience Intelligence workflow.
 
 1. Navigate to the **[Groq Cloud Console](https://console.groq.com/keys)**.
 2. Sign in or create a developer account.

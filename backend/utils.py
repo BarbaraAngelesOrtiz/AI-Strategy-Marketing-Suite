@@ -66,18 +66,19 @@ def get_format_rules(selected_format: str):
     """
     Retrieves strict formatting constraints and multi-modal flags for the LLM.
 
-    Ensures that both the Creative (Spark) and Strategic (Pilot) engines 
-    produce output that matches industry standards for the selected medium.
+    Ensures that the engine produce output that matches industry standards for the selected medium.
 
     Returns:
         tuple: (normalized_format_name, prompt_instructions, is_visual_required)
     """
     if "Email" in selected_format:
         rules = (
-            "- Start explicitly with 'Subject: [Your Subject Line]'.\n"
-            "- Next line must be 'Preheader: [Your Preheader]'.\n"
+            "- Start explicitly with '**Subject:** [Your Subject Line]'.\n"
+            "- Next line must be '**Preheader:** [Your Preheader]'.\n"
+            "- Insert a visual divider exactly like this: '---\n'"
+            "- Start the email content with a tailored opening salutation that directly addresses the target audience (e.g., 'Hey families,', 'Hello gorgeous women,').\n"
             "- Write the email body.\n"
-            "- End the email with an appropriate closing salutation (e.g., 'Warm regards, [Team Name]')."
+            "- End the email with an appropriate closing salutation (e.g., 'Warm regards, [Brand/Team Name]')."
         )
         is_visual = True
     elif "LinkedIn" in selected_format:

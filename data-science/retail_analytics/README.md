@@ -1,4 +1,4 @@
-# Retail Analytics: Data Preparation & Persona Pilot
+# Retail Analytics: Data Preparation & Campaign Copilot
 
 This repository module contains the primary data preparation and feature engineering pipelines for the **Campaign Copilot** project. It details the ingestion, cleaning, and transformation of raw retail transaction data into actionable dataset.
 
@@ -8,7 +8,7 @@ This repository module contains the primary data preparation and feature enginee
 retail_analytics/
 ├── data/
 │   ├── processed/
-│   │   └── retail_sales_data.csv     # (Persona Pilot Input)
+│   │   └── retail_sales_data.csv     # (Campaign Copilot Input)
 │   └── raw/
 │       └── online_retail_raw.xlsx    # Raw transactional dataset
 └── notebooks/
@@ -55,4 +55,4 @@ We consolidate sparse transactional data into three core behavioral dimensions (
 
 The output of this pipeline is the canonical `retail_sales_data.csv` (saved directly into the `processed` data layer). 
 
-This pre-processed matrix serves as the direct input dependency for the **Persona Pilot** backend module. By providing an aggregated, statistically clean baseline of consumer groups, it ensures the upstream K-Means clustering models can efficiently map distinct centroids. The Campaign Copilot's Generative AI features then consume these distinct personas to draft hyper-automated, highly personalized email outreach.
+This pre-processed matrix serves as the direct input dependency for the Campaign Copilot backend module. By providing an aggregated, statistically clean baseline of consumer groups, it ensures the upstream K-Means clustering models can efficiently map distinct centroids. The Campaign Copilot's Generative AI features then consume these distinct personas to draft hyper-automated, highly personalized email outreach.
