@@ -1,7 +1,34 @@
-import { Megaphone } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Megaphone, Presentation } from 'lucide-react';
 import CampaignBuilder from './components/CampaignBuilder';
+import Showcase from './components/Showcase';
 
 export default function App() {
+  const [view, setView] = useState<'showcase' | 'builder'>('showcase');
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'builder') setView('builder');
+      else if (hash === 'showcase' || hash === '') setView('showcase');
+    };
+
+    // Initial check
+    handleHashChange();
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const changeView = (newView: 'showcase' | 'builder') => {
+    setView(newView);
+    window.location.hash = newView;
+  };
+
+  if (view === 'showcase') {
+    return <Showcase onLaunchApp={() => changeView('builder')} />;
+  }
+
   return (
     <div className="w-full min-h-screen flex flex-col relative font-sans overflow-hidden">
 
@@ -32,6 +59,15 @@ export default function App() {
             </p>
           </div>
         </div>
+
+        {/* Navigation to Showcase */}
+        <button
+          onClick={() => changeView('showcase')}
+          className="flex items-center gap-2 text-sm text-slate-300 hover:text-white px-3 py-1.5 rounded-md hover:bg-white/10 transition-colors"
+        >
+          <Presentation size={16} />
+          <span className="hidden sm:inline">View Pitch Deck</span>
+        </button>
       </nav>
 
       {/* --- MAIN CONTENT --- */}
