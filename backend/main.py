@@ -29,8 +29,8 @@ GROQ_KEY = os.getenv("GROQ_API_KEY")
 if GEMINI_KEY:
     print(f"🚀 CAMPAIGN BUILDER SYSTEM BOOT: Gemini Key Active -> {GEMINI_KEY[:4]}...{GEMINI_KEY[-4:]}")
 
-MODEL_GEMINI = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
-MODEL_LLAMA = os.getenv("GROQ_MODEL", "meta-llama/llama-3.3-70b-versatile")
+MODEL_GEMINI = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL_LLAMA = os.getenv("GROQ_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
 MODEL_FLUX = os.getenv("FLUX_MODEL", "black-forest-labs/FLUX.1-schnell")
 
 # Database Initialization
