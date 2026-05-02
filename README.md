@@ -189,7 +189,7 @@ The future of the platform focuses on deeper analytical depth and enterprise-gra
 ![Status](https://img.shields.io/badge/Status-Completed-success) 
 ![Reproducible](https://img.shields.io/badge/Reproducible-Yes-brightgreen)
 
-![WAI Ireland](https://img.shields.io/badge/WAI%20Challenge-yellow) 📅 May 2026
+![WAI Ireland](https://img.shields.io/badge/WAI%20Program-yellow) 📅 May 2026
 
 ![ML Project](https://img.shields.io/badge/Machine%20Learning-Project-purple)
 ![Feature Engineering](https://img.shields.io/badge/Feature%20Engineering-Advanced-blueviolet)
