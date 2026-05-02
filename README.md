@@ -101,7 +101,6 @@ The project utilizes a modern, split-architecture full-stack design separated in
 │   │   └── main.tsx                # Frontend entry point
 │   └── public/                     # Sample datasets for live demos
 │
-├── .github/workflows/              # Deployment automation (Legacy)
 ├── API_SETUP_GUIDE.md              # Documentation for AI access tokens
 ├── SETUP.md                        # Local installation guide
 └── README.md                       # Main project documentation
@@ -148,18 +147,18 @@ Ready to run this locally? Head over to [SETUP.md](./SETUP.md) for detailed inst
 
 | Impact Pillar | Strategic Benefit |
 | :--- | :--- |
-| **Cost Efficiency** | Shrinks the campaign creation pipeline from weeks to **45 seconds**, drastically reducing computational costs and manual labor[cite: 1]. |
-| **Democratization** | Enables everyone—from solo entrepreneurs to enterprise teams—to generate professional-grade assets regardless of technical or design skill levels[cite: 1]. |
+| **Cost Efficiency** | Shrinks the campaign creation pipeline from weeks to **45 seconds**, drastically reducing computational costs and manual labor. |
+| **Democratization** | Enables everyone—from solo entrepreneurs to enterprise teams—to generate professional-grade assets regardless of technical or design skill levels. |
 | **Human Capital ROI** | By monitoring wellbeing through the **Strategic Dashboard**, organizations can proactively prevent burnout, reducing the high costs associated with employee turnover[cite: 1]. |
-| **Omnichannel Agility** | The **Telegram Bot** integration allows for instant remote review and approval, significantly accelerating the time-to-market for new campaigns[cite: 1]. |
+| **Omnichannel Agility** | The **Telegram Bot** integration allows for instant remote review and approval, significantly accelerating the time-to-market for new campaigns. |
 
 ---
 
 ## Final Reflection
 
-The development of this project was driven by a critical observation: marketing strategy and creative execution are often disconnected, and both frequently ignore the health of the team executing them[cite: 1]. 
+The development of this project was driven by a critical observation: marketing strategy and creative execution are often disconnected, and both frequently ignore the health of the team executing them. 
 
-While we originally conceived these as separate tools—**Persona Pilot** and **Spark Studio**—we realized that true innovation lies in **unification**[cite: 1]. **Copilot Core** does not just optimize click-through rates; it protects the most valuable asset of any organization: its people. We have demonstrated that AI should not replace human intuition, but rather provide the analytical safety net and wellbeing insights necessary for human creativity to flourish.
+While we originally conceived these as separate tools, **Persona Pilot** and **Spark Studio**, we realized that true innovation lies in **unification**. **Copilot Core** does not just optimize click-through rates; it protects the most valuable asset of any organization: its people. We have demonstrated that AI should not replace human intuition, but rather provide the analytical safety net and wellbeing insights necessary for human creativity to flourish.
 
 ---
 
@@ -167,9 +166,9 @@ While we originally conceived these as separate tools—**Persona Pilot** and **
 
 The future of the platform focuses on deeper analytical depth and enterprise-grade scalability:
 
-*   **A/B Testing Studio**: A native engine to automatically generate multi-variant matrices for every audience segment directly within the platform[cite: 1].
-*   **Advanced Data Lab**: A dedicated exploration environment for senior data analysts to run bespoke exploratory queries and regression tests against proprietary datasets[cite: 1].
-*   **Enterprise Operations**: Implementation of collaborative multi-seat workspaces, granular permission layers, and comprehensive historical analytics rollups[cite: 1].
+*   **A/B Testing Studio**: A native engine to automatically generate multi-variant matrices for every audience segment directly within the platform.
+*   **Advanced Data Lab**: A dedicated exploration environment for senior data analysts to run bespoke exploratory queries and regression tests against proprietary datasets.
+*   **Enterprise Operations**: Implementation of collaborative multi-seat workspaces, granular permission layers, and comprehensive historical analytics rollups.
 *   **Closed-Loop Feedback**: Integration of real-time ad performance data to allow the AI to learn and self-correct creative styles based on actual market response.
 
 ---
