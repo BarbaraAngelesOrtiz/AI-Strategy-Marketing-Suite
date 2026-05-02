@@ -17,6 +17,11 @@ The platform features a single-screen, dynamic Campaign Builder wizard:
    - Generates hyper-personalized marketing copy customized to the exact behavioral traits of a specific persona segment.
    - Dynamically leverages AI to write compelling copy based on a selected brand tone, strategic goal, and visual aesthetics.
    - Outputs highly detailed image generation prompts that automatically trigger visual asset creation.
+3. **Telegram Campaign Preview**
+   - Sends the generated campaign copy and visual creative directly to the manager's Telegram for mobile review and approval before rollout.
+   - Real-time Chat ID verification — confirms the bot can reach the recipient before sending, catching invalid IDs immediately.
+   - Smart error handling classifies failures (invalid ID, no internet, bot not configured) and surfaces the right recovery action.
+   - Each team member sets up their own private Telegram bot in under 2 minutes — see [API_SETUP_GUIDE.md](./API_SETUP_GUIDE.md) Section 4.
 
 ## Tech Stack
 
@@ -37,6 +42,7 @@ The project utilizes a modern, split-architecture full-stack design separated in
     *   **Groq (Meta Llama 4 Scout 17B):** Data analysis, identifying behavioral clusters from CSV, and generating persona descriptions.
     *   **Hugging Face (FLUX.1-schnell):** High-quality text-to-image generation for campaign assets.
 *   **Data Science Stack:** **Pandas**, **Scikit-learn** (KMeans/Silhouette Analysis), **Matplotlib/Seaborn** for behavioral clustering and PCA mapping.
+*   **httpx:** Async HTTP client powering the Telegram Bot API integration for campaign preview delivery.
 
 **Deployment & CI/CD**
 *   **Vercel:** Edge-network hosting for the React frontend with continuous integration.
