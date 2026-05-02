@@ -52,21 +52,3 @@ __pycache__/
 .ipynb_checkpoints/
 venv/
 .venv/
-
-# ==========================================
-# 📊 Data Science: Mental Health Analytics
-# ==========================================
-# Ignore auto-generated artifacts for the EDA section
-data-science/mental_health_analytics/data/processed/
-data-science/mental_health_analytics/data/analysis/
-data-science/mental_health_analytics/images/
-
-# ==========================================
-# 🔮 Data Science: Future Scope
-# ==========================================
-# Ignore pipelines, models, and generative outputs
-data-science/mental_health_analytics/future_scope/data/processed/
-data-science/mental_health_analytics/future_scope/data/analysis/
-data-science/mental_health_analytics/future_scope/data/models/
-data-science/mental_health_analytics/future_scope/data/for_genai/
-data-science/mental_health_analytics/future_scope/images/
