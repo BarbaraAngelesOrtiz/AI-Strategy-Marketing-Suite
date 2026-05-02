@@ -1,34 +1,35 @@
+from typing import Optional
 from sqlmodel import Field, SQLModel
 
 """
 Data model for marketing campaigns.
-Synchronized with the React frontend formData structure to support 
+Synchronized with the React frontend formData structure to support
 the unified Campaign Copilot single-screen flow.
 """
 class Campaign(SQLModel, table=True):
-    id: int | None = Field(default=None, primary_key=True)
-    
+    id: Optional[int] = Field(default=None, primary_key=True)
+
     # Core Campaign Metadata
-    productName: str = Field(default="") 
-    csvData: str | None = Field(default=None) 
-    key_description: str = Field(default="") 
-    occasion: str = Field(default="")        
-    strategicGoal: str = Field(default="Conversion / Sales")   
-    targetAudience: str = Field(default="")  
-    format: str = Field(default="Social Media Ad (FB/IG)") 
-    textOverlay: str = Field(default="")     
+    productName: str = Field(default="")
+    csvData: Optional[str] = Field(default=None)
+    key_description: str = Field(default="")
+    occasion: str = Field(default="")
+    strategicGoal: str = Field(default="Conversion / Sales")
+    targetAudience: str = Field(default="")
+    format: str = Field(default="Social Media Ad (FB/IG)")
+    textOverlay: str = Field(default="")
     customImagePrompt: str = Field(default="")
 
     # Brand & Aesthetic Logic
     toneMode: str = Field(default="preset")
     tonePreset: str = Field(default="Professional")
-    toneSampleText: str | None = Field(default=None)
-    toneFileBase64: str | None = Field(default=None)
+    toneSampleText: Optional[str] = Field(default=None)
+    toneFileBase64: Optional[str] = Field(default=None)
 
     colorMode: str = Field(default="preset")
     colorPreset: str = Field(default="Vibrant & Modern")
-    colorImageBase64: str | None = Field(default=None)
+    colorImageBase64: Optional[str] = Field(default=None)
 
     # AI Generated Output
-    generated_copy: str | None = Field(default=None)
-    image_url: str | None = Field(default=None)
+    generated_copy: Optional[str] = Field(default=None)
+    image_url: Optional[str] = Field(default=None)

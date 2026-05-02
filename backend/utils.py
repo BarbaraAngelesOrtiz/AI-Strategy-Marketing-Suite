@@ -99,3 +99,4 @@ def get_format_rules(selected_format: str):
         is_visual = True
         
     return selected_format, rules, is_visual
+

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Copy, Layers, Check, Zap, Upload, Download, Component, Info, Search, Users, PieChart, Database, FileText, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Copy, Layers, Check, Zap, Upload, Download, Component, Info, Search, Users, PieChart, Database, FileText, ArrowRight, ArrowLeft, Send, MessageCircle, X, Shield, WifiOff, AlertTriangle, RefreshCw, KeyRound, Eye, EyeOff } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import html2canvas from 'html2canvas';
 
@@ -59,6 +59,16 @@ export default function CampaignBuilder() {
   const [chartImage, setChartImage] = useState('');
   const [enrichedCsv, setEnrichedCsv] = useState('');
 
+  // Telegram States
+  const [showTelegramModal, setShowTelegramModal] = useState(false);
+  const [telegramStep, setTelegramStep] = useState<'info' | 'input' | 'sending' | 'success' | 'error'>('info');
+  const [telegramChatId, setTelegramChatId] = useState('');
+  const [telegramError, setTelegramError] = useState('');
+  const [telegramErrorType, setTelegramErrorType] = useState<'network' | 'invalid_id' | 'bot_config' | 'unknown'>('unknown');
+  const [showChatId, setShowChatId] = useState(false);
+  const [telegramVerified, setTelegramVerified] = useState<null | 'verifying' | 'valid' | 'invalid'>(null);
+  const [telegramVerifiedName, setTelegramVerifiedName] = useState('');
+
   const COLOR_PROFILES = [
     { name: 'Soft Pastel', keywords: 'Dreamy pastel palette, soft desaturated pinks, mint, and lavender, airy lighting, high-key' },
     { name: 'Vibrant & Modern', keywords: 'High saturation, bold primary colors, electric blues, clean and energetic' },
@@ -79,6 +89,35 @@ export default function CampaignBuilder() {
       }, 500);
     }
   }, [generatedImage, formData.productName, formData.textOverlay]);
+
+  // --- TELEGRAM CHAT ID AUTO-VERIFIER ---
+  useEffect(() => {
+    const val = telegramChatId.trim();
+    const formatOk = /^-?\d{5,15}$/.test(val);
+    if (!formatOk) { setTelegramVerified(null); setTelegramVerifiedName(''); return; }
+
+    setTelegramVerified('verifying');
+    const timer = setTimeout(async () => {
+      try {
+        const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+        const res = await fetch(`${API_BASE_URL}/api/telegram/verify-chat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chatId: val }),
+        });
+        const data = await res.json();
+        if (data.valid) {
+          setTelegramVerified('valid');
+          setTelegramVerifiedName(data.name || '');
+        } else {
+          setTelegramVerified('invalid');
+        }
+      } catch {
+        setTelegramVerified(null); // network issue — don't block, let send attempt handle it
+      }
+    }, 800);
+    return () => clearTimeout(timer);
+  }, [telegramChatId]);
 
   // --- DATA ANALYSIS (PERSONA) ---
   const handleAnalyze = async () => {
@@ -183,6 +222,69 @@ export default function CampaignBuilder() {
     } finally {
       setIsGenerating(false);
     }
+  };
+
+  // --- TELEGRAM SEND HANDLER ---
+  // Sends the campaign copy and visual creative to the user's Telegram chat.
+  // Classifies failures so the error screen can show the right message and action.
+  const handleTelegramSend = async () => {
+    if (!telegramChatId.trim()) return;
+    setTelegramStep('sending');
+    setTelegramError('');
+    setTelegramErrorType('unknown');
+    const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+    const id = telegramChatId.trim();
+
+    const classifyError = (e: any, detail?: string): 'network' | 'invalid_id' | 'bot_config' | 'unknown' => {
+      // TypeError: Failed to fetch = no network / backend unreachable
+      if (e instanceof TypeError || e?.message?.toLowerCase().includes('failed to fetch') || e?.message?.toLowerCase().includes('networkerror')) return 'network';
+      const msg = (detail || e?.message || '').toLowerCase();
+      if (msg.includes('chat id') || msg.includes('chat not found') || msg.includes('bad request') || msg.includes('chat_id')) return 'invalid_id';
+      if (msg.includes('bot token') || msg.includes('unauthorized') || msg.includes('not configured')) return 'bot_config';
+      return 'unknown';
+    };
+
+    try {
+      // 1. Campaign copy + visual
+      let previewRes: Response;
+      try {
+        previewRes = await fetch(`${API_BASE_URL}/api/telegram/preview`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chatId: id,
+            copyText: generatedContent,
+            imageBase64: compositeCanvasUrl || generatedImage,
+            productName: formData.productName,
+          }),
+        });
+      } catch (networkErr: any) {
+        setTelegramErrorType('network');
+        setTelegramError("Can't reach the server. Check your internet connection and try again.");
+        setTelegramStep('error');
+        return;
+      }
+
+      if (!previewRes.ok) {
+        const err = await previewRes.json().catch(() => ({}));
+        const detail = err.detail || '';
+        setTelegramErrorType(classifyError(null, detail));
+        setTelegramError(detail || 'The campaign preview failed to deliver.');
+        setTelegramStep('error');
+        return;
+      }
+
+      setTelegramStep('success');
+    } catch (e: any) {
+      setTelegramErrorType(classifyError(e));
+      setTelegramError(e.message || 'Something went wrong. Please try again.');
+      setTelegramStep('error');
+    }
+  };
+
+  const closeTelegramModal = () => {
+    setShowTelegramModal(false);
+    setTimeout(() => { setTelegramStep('info'); setTelegramChatId(''); setTelegramError(''); setTelegramErrorType('unknown'); setShowChatId(false); setTelegramVerified(null); setTelegramVerifiedName(''); }, 300);
   };
 
   return (
@@ -414,7 +516,7 @@ export default function CampaignBuilder() {
               </div>
 
               {/* Data & Chart Downloads (The Export Hub) */}
-              <div className="flex gap-3 mb-6 border-b border-slate-100 pb-8">
+              <div className="flex gap-3 mb-6">
                 {enrichedCsv && (
                   <button onClick={handleDownloadCsv} className="flex-1 flex items-center justify-center gap-2 px-4 py-4 bg-white border border-slate-200 text-slate-700 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-slate-50 hover:border-blue-300 transition-all shadow-sm">
                     <Database size={16} className="text-blue-500" /> Enriched CSV
@@ -431,6 +533,8 @@ export default function CampaignBuilder() {
                   </button>
                 )}
               </div>
+
+              <div className="border-t border-slate-100 pt-6" />
             </div>
           )}
 
@@ -506,10 +610,336 @@ export default function CampaignBuilder() {
                   <ReactMarkdown>{generatedContent}</ReactMarkdown>
                 </div>
               </div>
+
+              {/* ===== TELEGRAM SETTINGS SECTION ===== */}
+              <div className="mt-6 pt-6 border-t border-slate-100">
+                <div className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-100 rounded-2xl">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-md shadow-blue-200">
+                      <MessageCircle size={18} className="text-white" />
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-black text-slate-800 uppercase tracking-widest">Telegram Preview</p>
+                      <p className="text-[10px] text-slate-500 font-medium">Send this campaign to your phone for approval</p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => { setShowTelegramModal(true); setTelegramStep('info'); }}
+                    className="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-md shadow-blue-200 active:scale-95"
+                  >
+                    <Send size={13} /> Preview on Telegram
+                  </button>
+                </div>
+              </div>
+              {/* ===== END TELEGRAM SECTION ===== */}
+
             </div>
           )}
         </div>
       )}
+
+      {/* ===================================================== */}
+      {/* TELEGRAM MODAL OVERLAY                                */}
+      {/* ===================================================== */}
+      {showTelegramModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden animate-in slide-in-from-bottom-4 duration-300">
+
+            {/* Close button */}
+            <button
+              onClick={closeTelegramModal}
+              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 transition-colors z-10"
+            >
+              <X size={16} />
+            </button>
+
+            {/* ---- STEP 1: INFO SCREEN ---- */}
+            {telegramStep === 'info' && (
+              <div className="p-8">
+                <div className="flex flex-col items-center text-center mb-6">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-200 mb-4">
+                    <MessageCircle size={30} className="text-white" />
+                  </div>
+                  <h2 className="text-2xl font-black text-slate-900 tracking-tight">Telegram Preview</h2>
+                  <p className="text-sm text-slate-500 font-medium mt-1">Manager's Command Center</p>
+                </div>
+                <div className="bg-gradient-to-br from-blue-50 to-sky-50 border border-blue-100 rounded-2xl p-5 mb-6 space-y-3">
+                  <p className="text-[11px] font-black text-blue-600 uppercase tracking-widest mb-2">What gets sent to your phone?</p>
+                  <div className="flex items-start gap-3">
+                    <div className="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Send size={13} className="text-blue-600" />
+                    </div>
+                    <p className="text-sm text-slate-700 font-medium leading-relaxed">
+                      <span className="font-black text-slate-900">Campaign Copy —</span> The full AI-generated marketing text so you can read and approve it on the go.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Shield size={13} className="text-blue-600" />
+                    </div>
+                    <p className="text-sm text-slate-700 font-medium leading-relaxed">
+                      <span className="font-black text-slate-900">Visual Creative —</span> The generated campaign image so you can approve the look before anything goes live.
+                    </p>
+                  </div>
+                </div>
+                <p className="text-center text-sm font-bold text-slate-700 mb-6">
+                  Would you like to add your Telegram ID and preview this campaign on your phone?
+                </p>
+                <div className="flex gap-3">
+                  <button onClick={closeTelegramModal} className="flex-1 py-3.5 rounded-xl text-slate-500 font-black text-[10px] uppercase tracking-widest bg-slate-100 hover:bg-slate-200 transition-colors">
+                    No, Maybe Later
+                  </button>
+                  <button onClick={() => setTelegramStep('input')} className="flex-1 py-3.5 rounded-xl text-white font-black text-[10px] uppercase tracking-widest bg-blue-600 hover:bg-blue-700 transition-colors shadow-md shadow-blue-200 flex items-center justify-center gap-2 active:scale-95">
+                    Yes, Add My ID <MessageCircle size={13} />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* ---- STEP 2: CHAT ID INPUT ---- */}
+            {telegramStep === 'input' && (
+              <div className="p-8">
+                <div className="flex flex-col items-center text-center mb-6">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-200 mb-4">
+                    <MessageCircle size={26} className="text-white" />
+                  </div>
+                  <h2 className="text-xl font-black text-slate-900 tracking-tight">Enter Your Telegram Chat ID</h2>
+                </div>
+
+                {/* How to find Chat ID */}
+                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5 space-y-3">
+                  <div>
+                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Step 1 — Activate the bot</p>
+                    <ol className="space-y-1.5">
+                      {[
+                        "Open Telegram on your phone",
+                        "Search for @campaign_copilot_bot",
+                        "Tap Start or send /start to activate it",
+                      ].map((step, i) => (
+                        <li key={i} className="flex items-center gap-2 text-[12px] font-semibold text-slate-700">
+                          <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-[10px] font-black flex-shrink-0">{i + 1}</span>
+                          {step}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                  <div className="border-t border-slate-200 pt-3">
+                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Step 2 — Get your Chat ID</p>
+                    <ol className="space-y-1.5">
+                      {[
+                        "Search for @userinfobot",
+                        "Tap Start or send /start",
+                        "Copy the numeric ID it returns and paste below",
+                      ].map((step, i) => (
+                        <li key={i} className="flex items-center gap-2 text-[12px] font-semibold text-slate-700">
+                          <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[10px] font-black flex-shrink-0">{i + 1}</span>
+                          {step}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                </div>
+
+                {/* Input */}
+                {(() => {
+                  const val = telegramChatId.trim();
+                  const formatOk = /^-?\d{5,15}$/.test(val);
+                  const hasTyped = val.length > 0;
+                  const showFormatError = hasTyped && !formatOk;
+                  const canSend = formatOk;
+
+                  const borderClass = showFormatError
+                    ? 'border-red-400 focus:border-red-500'
+                    : telegramVerified === 'valid'
+                    ? 'border-green-400 focus:border-green-500'
+                    : 'border-slate-200 focus:border-blue-600';
+
+                  return (
+                    <>
+                      <div className="mb-6">
+                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-2">Your Telegram Chat ID</label>
+                        <div className="relative">
+                          <input
+                            type={showChatId ? "text" : "password"}
+                            autoComplete="off"
+                            value={telegramChatId}
+                            onChange={(e) => setTelegramChatId(e.target.value)}
+                            placeholder="••••••••••"
+                            className={`w-full px-4 py-3.5 border-2 rounded-xl bg-slate-50 font-bold text-slate-800 outline-none transition-colors text-sm pr-10 ${borderClass}`}
+                            onKeyDown={(e) => e.key === 'Enter' && canSend && handleTelegramSend()}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShowChatId(v => !v)}
+                            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                          >
+                            {showChatId ? <EyeOff size={15} /> : <Eye size={15} />}
+                          </button>
+                        </div>
+
+                        {/* Inline feedback */}
+                        {!hasTyped && (
+                          <p className="text-[10px] text-slate-400 font-medium mt-1.5 flex items-center gap-1">
+                            <Shield size={10} /> Your Chat ID is masked and never stored
+                          </p>
+                        )}
+                        {formatOk && telegramVerified === 'verifying' && (
+                          <p className="text-[11px] font-bold text-slate-400 mt-1.5 flex items-center gap-1">
+                            <RefreshCw size={11} className="animate-spin" /> Checking with Telegram...
+                          </p>
+                        )}
+                        {telegramVerified === 'valid' && (
+                          <p className="text-[11px] font-bold text-green-600 mt-1.5 flex items-center gap-1">
+                            <Check size={11} /> Verified
+                          </p>
+                        )}
+                        {telegramVerified === 'invalid' && (
+                          <p className="text-[11px] font-bold text-slate-400 mt-1.5 flex items-center gap-1">
+                            <X size={11} /> Not verified
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Buttons */}
+                      <div className="flex gap-3">
+                        <button
+                          onClick={() => setTelegramStep('info')}
+                          className="flex-1 py-3.5 rounded-xl text-slate-500 font-black text-[10px] uppercase tracking-widest bg-slate-100 hover:bg-slate-200 transition-colors"
+                        >
+                          ← Back
+                        </button>
+                        <button
+                          onClick={handleTelegramSend}
+                          disabled={!canSend}
+                          className="flex-1 py-3.5 rounded-xl text-white font-black text-[10px] uppercase tracking-widest bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-md shadow-blue-200 flex items-center justify-center gap-2 active:scale-95"
+                        >
+                          Send Preview <Send size={13} />
+                        </button>
+                      </div>
+                    </>
+                  );
+                })()}
+              </div>
+            )}
+
+            {/* ---- STEP 3: SENDING ---- */}
+            {telegramStep === 'sending' && (
+              <div className="p-8 flex flex-col items-center text-center">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-200 mb-5 animate-pulse">
+                  <Send size={26} className="text-white" />
+                </div>
+                <h2 className="text-xl font-black text-slate-900 mb-2">Sending to Telegram...</h2>
+                <p className="text-sm text-slate-500 font-medium">Packaging your campaign copy and visual for delivery</p>
+                <div className="flex gap-1.5 mt-6">
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ---- STEP 4: SUCCESS ---- */}
+            {telegramStep === 'success' && (
+              <div className="p-8 flex flex-col items-center text-center">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-green-200 mb-5">
+                  <Check size={30} className="text-white" />
+                </div>
+                <h2 className="text-xl font-black text-slate-900 mb-2">Sent! 🎉</h2>
+                <p className="text-sm text-slate-600 font-medium leading-relaxed max-w-xs">
+                  Your campaign preview has been delivered to your Telegram. Check your phone to review before rollout.
+                </p>
+                <button
+                  onClick={closeTelegramModal}
+                  className="mt-6 px-8 py-3.5 rounded-xl text-white font-black text-[10px] uppercase tracking-widest bg-green-500 hover:bg-green-600 transition-colors shadow-md shadow-green-200 active:scale-95"
+                >
+                  Done
+                </button>
+              </div>
+            )}
+
+            {/* ---- STEP 5: ERROR ---- */}
+            {telegramStep === 'error' && (() => {
+              const isNetwork  = telegramErrorType === 'network';
+              const isInvalidId = telegramErrorType === 'invalid_id';
+              const isBotConfig = telegramErrorType === 'bot_config';
+
+              const icon = isNetwork  ? <WifiOff size={28} className="text-white" />
+                         : isInvalidId ? <KeyRound size={28} className="text-white" />
+                         : isBotConfig ? <AlertTriangle size={28} className="text-white" />
+                         : <X size={28} className="text-white" />;
+
+              const iconBg = isNetwork ? 'from-orange-400 to-amber-500 shadow-amber-200'
+                           : 'from-red-400 to-rose-500 shadow-red-200';
+
+              const heading = isNetwork   ? 'No Connection'
+                            : isInvalidId ? 'Invalid Chat ID'
+                            : isBotConfig ? 'Bot Not Configured'
+                            : 'Delivery Failed';
+
+              const body = isNetwork
+                ? "Can't reach the server. Check your internet connection and try again — your Chat ID is still saved."
+                : isInvalidId
+                ? "That ID wasn't found — double-check it and make sure you've sent /start to the bot."
+                : isBotConfig
+                ? "The Telegram bot token isn't set up on the server. Add TELEGRAM_BOT_TOKEN to your backend .env file."
+                : telegramError || 'Something went wrong. You can retry without re-entering your ID.';
+
+              return (
+                <div className="p-8 flex flex-col items-center text-center">
+                  <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${iconBg} flex items-center justify-center shadow-lg mb-5`}>
+                    {icon}
+                  </div>
+                  <h2 className="text-xl font-black text-slate-900 mb-2">{heading}</h2>
+                  <p className="text-sm text-slate-500 font-medium leading-relaxed max-w-xs">{body}</p>
+
+                  {/* Context hint for network errors */}
+                  {isNetwork && (
+                    <div className="mt-4 flex items-center gap-2 px-4 py-2.5 bg-amber-50 border border-amber-200 rounded-xl w-full">
+                      <WifiOff size={13} className="text-amber-500 flex-shrink-0" />
+                      <p className="text-[11px] font-bold text-amber-700 text-left">Your Chat ID is still saved — just reconnect and retry.</p>
+                    </div>
+                  )}
+
+                  <div className="flex gap-3 mt-6 w-full">
+                    {/* Primary action depends on error type */}
+                    {isInvalidId ? (
+                      <button
+                        onClick={() => { setTelegramChatId(''); setTelegramVerified(null); setTelegramVerifiedName(''); setTelegramStep('input'); }}
+                        className="flex-1 py-3.5 rounded-xl text-white font-black text-[10px] uppercase tracking-widest bg-blue-600 hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 active:scale-95"
+                      >
+                        <KeyRound size={13} /> Fix Chat ID
+                      </button>
+                    ) : isBotConfig ? (
+                      <button
+                        onClick={closeTelegramModal}
+                        className="flex-1 py-3.5 rounded-xl text-white font-black text-[10px] uppercase tracking-widest bg-slate-700 hover:bg-slate-800 transition-colors active:scale-95"
+                      >
+                        Got It
+                      </button>
+                    ) : (
+                      <button
+                        onClick={handleTelegramSend}
+                        className="flex-1 py-3.5 rounded-xl text-white font-black text-[10px] uppercase tracking-widest bg-blue-600 hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 shadow-md shadow-blue-200 active:scale-95"
+                      >
+                        <RefreshCw size={13} /> Retry
+                      </button>
+                    )}
+                    <button
+                      onClick={closeTelegramModal}
+                      className="flex-1 py-3.5 rounded-xl text-slate-500 font-black text-[10px] uppercase tracking-widest bg-slate-100 hover:bg-slate-200 transition-colors"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              );
+            })()}
+
+          </div>
+        </div>
+      )}
+      {/* ===== END TELEGRAM MODAL ===== */}
+
     </div>
   );
 }

@@ -46,10 +46,57 @@ We utilize Hugging Face's serverless Inference API to instantly access the high-
 
 ---
 
+## 4. Telegram Bot (Campaign Preview & Pulse Monitor Alerts)
+
+The Telegram integration powers two features: sending generated campaign previews directly to your phone for approval, and delivering strategic Pulse Monitor alerts when a high-risk audience segment is detected in your dataset.
+
+Each team member sets up their own private bot — it takes under 2 minutes.
+
+### Step 1 — Create your bot
+
+1. Open Telegram on your phone or desktop.
+2. Search for **@BotFather** and open the chat.
+3. Send the command `/newbot`.
+4. When prompted, give your bot a **name** (e.g., `Campaign Copilot`).
+5. When prompted, give your bot a **username** — it must end in `bot` (e.g., `my_campaign_copilot_bot`).
+6. BotFather will reply with a **token** that looks like this:
+   ```
+   123456789:AAHg4fbXo8EEgw4EPoZJKzzh_xfITXzwb68
+   ```
+7. Copy that token and paste it into your `backend/.env` file under `TELEGRAM_BOT_TOKEN`.
+
+### Step 2 — Activate your bot
+
+Before the bot can send you messages, you must start a conversation with it first (Telegram blocks bots from messaging users who haven't initiated contact).
+
+1. In Telegram, search for your bot by its username (e.g., `@my_campaign_copilot_bot`).
+2. Open the chat and tap **Start** or send `/start`.
+
+### Step 3 — Find your Chat ID
+
+The app needs your personal Chat ID to know where to deliver the preview. To find it:
+
+1. In Telegram, search for **@userinfobot**.
+2. Open the chat and tap **Start** or send `/start`.
+3. It will immediately reply with your numeric Chat ID (e.g., `123456789`).
+4. Copy that number — you will paste it into the app when you click **Preview on Telegram**.
+
+### Step 4 — Add to your environment file
+
+Open `backend/.env` and add the following line:
+
+```env
+TELEGRAM_BOT_TOKEN=your_bot_token_here
+```
+
+> **Deploying to Hugging Face Spaces?** Do not put the token directly in any committed file. Instead, go to your Space → **Settings → Secrets** and add `TELEGRAM_BOT_TOKEN` there. The backend will read it automatically at runtime.
+
+---
+
 ## ⚠️ Critical Security Warning ⚠️
 
 **NEVER commit your `.env` file to version control (e.g., GitHub, GitLab).**
 
 Doing so will expose your private API keys to the public internet, potentially leading to unauthorized usage, data breaches, and large billing charges if you upgrade to paid tiers.
 
-Before pushing any code, double-check that `.env` is explicitly listed inside your `.gitignore` file. If you are sharing the codebase with another developer, share this guide with them so they can generate their own unique, secure keys.
+Before pushing any code, double-check that `.env` is explicitly listed inside your `.gitignore` file. If you are sharing the codebase with another developer, share this guide with them so they can generate their own unique, secure keys. See [SETUP.md](./SETUP.md) for the full local setup walkthrough.
