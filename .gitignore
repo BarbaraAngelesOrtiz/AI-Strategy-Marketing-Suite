@@ -50,6 +50,8 @@ __pycache__/
 *.pyc
 *.pyo
 .ipynb_checkpoints/
+venv/
+.venv/
 
 # ==========================================
 # 📊 Data Science: Mental Health Analytics
