@@ -176,7 +176,7 @@ The future of the platform focuses on deeper analytical depth and enterprise-gra
 
 ## Acknowledgments
 
-**Women in AI (WAI)** 
+**Women in AI (WAI)** <img src="https://media.licdn.com/dms/image/v2/C4D0BAQFFCaD5NW6PQA/company-logo_200_200/company-logo_200_200/0/1630517132012/women_in_ai_ireland_logo?e=1779321600&v=beta&t=JueKc80ux-wd23QPPmkR-X5dl2NTN1EJM5YVPgbSuDs" width="60" style="vertical-align: middle; margin-left: 10px;">
 
 ---
 
