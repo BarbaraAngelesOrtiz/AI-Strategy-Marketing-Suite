@@ -11,10 +11,10 @@ Before starting, ensure you have the following installed on your system:
 
 ## 1. Environment Variables
 
-We rely on three external AI APIs. You must seamlessly connect these across our two-file environment setup.
+We rely on four external APIs. You must seamlessly connect these across our two-file environment setup.
 
 **Backend Environment (`backend/.env`):**
-Create a new file named `.env` inside the `backend/` directory and configure the following keys needed for the AI inferences. Verify with [API Setup Guide](./API_SETUP_GUIDE.md) if needed:
+Create a new file named `.env` inside the `backend/` directory and configure the following keys. Verify with [API Setup Guide](./API_SETUP_GUIDE.md) for step-by-step instructions on obtaining each one:
 
 ```env
 # Google AI Studio
@@ -28,6 +28,10 @@ FLUX_MODEL=black-forest-labs/FLUX.1-schnell
 # Groq Cloud (Fast Llama Inference)
 GROQ_API_KEY=your_groq_api_key_here
 GROQ_MODEL=meta-llama/llama-4-scout-17b-16e-instruct
+
+# Telegram Bot (Campaign Preview & Pulse Monitor Alerts)
+# See API_SETUP_GUIDE.md → Section 4 for how to create your own bot via @BotFather
+TELEGRAM_BOT_TOKEN=your_telegram_bot_token_here
 ```
 
 **Frontend Environment (`frontend/.env`):**

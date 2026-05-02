@@ -24,6 +24,7 @@ load_dotenv(override=True)
 GEMINI_KEY = os.getenv("GEMINI_API_KEY")
 HF_KEY = os.getenv("HF_API_KEY")
 GROQ_KEY = os.getenv("GROQ_API_KEY")
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 
 # Masked Boot Log
 if GEMINI_KEY:
@@ -115,9 +116,9 @@ def analyze_persona_data(data: dict):
         enriched_csv_str = df.to_csv(index=False)
 
         return {
-            "personas": persona_data, 
+            "personas": persona_data,
             "cluster_map": f"data:image/png;base64,{plot_base64}",
-            "enriched_csv": enriched_csv_str  
+            "enriched_csv": enriched_csv_str,
         }
 
     except Exception as e:
@@ -233,4 +234,105 @@ def run_campaign_logic(campaign: Campaign, role: str):
 
     except Exception as e:
         print(f"CAMPAIGNBUILDER CRITICAL ERROR: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# ==========================================
+# 3. TELEGRAM VERIFY CHAT ENDPOINT
+# ==========================================
+@app.post("/api/telegram/verify-chat")
+async def verify_telegram_chat(data: dict):
+    """
+    Calls Telegram's getChat API to confirm the chat ID actually exists
+    and the bot has access to it — before attempting a full send.
+    """
+    if not TELEGRAM_BOT_TOKEN:
+        raise HTTPException(status_code=500, detail="Telegram bot token not configured.")
+
+    chat_id = data.get("chatId", "").strip()
+    if not chat_id:
+        raise HTTPException(status_code=400, detail="Chat ID is required.")
+
+    try:
+        import httpx
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            res = await client.get(
+                f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/getChat",
+                params={"chat_id": chat_id}
+            )
+            result = res.json()
+            if result.get("ok"):
+                chat = result.get("result", {})
+                name = chat.get("first_name") or chat.get("title") or "User"
+                return {"valid": True, "name": name}
+            else:
+                return {"valid": False, "reason": result.get("description", "Chat not found")}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# ==========================================
+# 4. TELEGRAM PREVIEW ENDPOINT
+# ==========================================
+@app.post("/api/telegram/preview")
+async def telegram_preview(data: dict):
+    """
+    Sends the generated campaign copy and visual to a Telegram chat via the configured bot.
+    Requires TELEGRAM_BOT_TOKEN in .env and the user's Telegram Chat ID.
+    """
+    if not TELEGRAM_BOT_TOKEN:
+        raise HTTPException(status_code=500, detail="Telegram bot token not configured. Add TELEGRAM_BOT_TOKEN to your .env file.")
+
+    chat_id = data.get("chatId", "").strip()
+    copy_text = data.get("copyText", "")
+    image_base64 = data.get("imageBase64", "")
+    product_name = data.get("productName", "Campaign")
+
+    if not chat_id:
+        raise HTTPException(status_code=400, detail="Telegram Chat ID is required.")
+
+    base_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
+
+    try:
+        import httpx
+        async with httpx.AsyncClient(timeout=30.0) as client:
+            # --- Send the campaign header ---
+            header_msg = (
+                f"🚀 *Campaign Preview — {product_name}*\n"
+                f"━━━━━━━━━━━━━━━━━━━━━━\n"
+                f"_Sent from CampaignBuilder Manager's Command Center_"
+            )
+            header_res = await client.post(f"{base_url}/sendMessage", json={
+                "chat_id": chat_id,
+                "text": header_msg,
+                "parse_mode": "Markdown"
+            })
+            header_result = header_res.json()
+            if not header_result.get("ok"):
+                description = header_result.get("description", "Chat not found")
+                raise HTTPException(status_code=400, detail=f"chat_id invalid: {description}")
+
+            # --- Send the marketing copy (truncated to Telegram's 4096 char limit) ---
+            clean_copy = copy_text[:3800] + ("..." if len(copy_text) > 3800 else "")
+            await client.post(f"{base_url}/sendMessage", json={
+                "chat_id": chat_id,
+                "text": f"📝 *Marketing Copy:*\n\n{clean_copy}",
+                "parse_mode": "Markdown"
+            })
+
+            # --- Send the visual creative if available ---
+            if image_base64 and "," in image_base64:
+                img_bytes = base64.b64decode(image_base64.split(",")[1])
+                img_res = await client.post(
+                    f"{base_url}/sendPhoto",
+                    data={"chat_id": chat_id, "caption": f"🎨 Visual Creative for *{product_name}*", "parse_mode": "Markdown"},
+                    files={"photo": ("creative.jpg", img_bytes, "image/jpeg")}
+                )
+                if img_res.status_code != 200:
+                    print(f"Telegram image send warning: {img_res.text}")
+
+        return {"success": True, "message": "Campaign preview sent to Telegram successfully!"}
+
+    except Exception as e:
+        print(f"TELEGRAM PREVIEW ERROR: {e}")
         raise HTTPException(status_code=500, detail=str(e))

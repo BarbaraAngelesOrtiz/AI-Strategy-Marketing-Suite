@@ -67,3 +67,5 @@ Campaign Copilot utilizes a fully automated, split-architecture deployment pipel
 **Live Demo:** [https://campaign-copilot-rho.vercel.app/]
 
 Ready to run this locally? Head over to [SETUP.md](./SETUP.md) for detailed instructions on starting the local development environment, and make sure to read the [API_SETUP_GUIDE.md](./API_SETUP_GUIDE.md) to obtain the required free access tokens for the AI models.
+
+**Deploying to production?** See [DEPLOYMENT.md](./DEPLOYMENT.md) for the exact steps to configure Vercel environment variables and Hugging Face Spaces secrets. Both must be set before merging to `main`.
