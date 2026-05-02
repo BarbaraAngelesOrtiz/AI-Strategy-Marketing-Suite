@@ -163,7 +163,7 @@ While we originally conceived these as separate tools—**Persona Pilot** and **
 
 ---
 
-## 🚀 Next Steps (Roadmap v2.0)
+## Next Steps (Roadmap v2.0)
 
 The future of the platform focuses on deeper analytical depth and enterprise-grade scalability:
 
