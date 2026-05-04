@@ -15,7 +15,11 @@ import {
   SplitSquareHorizontal,
   Globe,
   TrendingUp,
-  Send
+  Send,
+  HeartPulse, 
+  BrainCircuit, 
+  Search,
+  LayoutDashboard
 } from 'lucide-react';
 import mermaid from 'mermaid';
 import { useEffect, useRef, useState } from 'react';
@@ -61,6 +65,7 @@ flowchart TD
     classDef user fill:${isDark ? '#0f172a' : '#ffffff'},stroke:#3b82f6,stroke-width:2px,color:${isDark ? '#f8fafc' : '#0f172a'}
     classDef core fill:${isDark ? '#0f172a' : '#ffffff'},stroke:#22c55e,stroke-width:2px,color:${isDark ? '#f8fafc' : '#0f172a'}
     classDef ai fill:${isDark ? '#0f172a' : '#ffffff'},stroke:#a855f7,stroke-width:2px,color:${isDark ? '#f8fafc' : '#0f172a'}
+    classDef ds fill:${isDark ? '#0f172a' : '#ffffff'},stroke:#f59e0b,stroke-width:2px,color:${isDark ? '#f8fafc' : '#0f172a'}
     classDef render fill:${isDark ? '#0f172a' : '#ffffff'},stroke:#f97316,stroke-width:2px,color:${isDark ? '#f8fafc' : '#0f172a'}
     classDef final fill:${isDark ? '#0f172a' : '#ffffff'},stroke:#ec4899,stroke-width:3px,color:${isDark ? '#f8fafc' : '#0f172a'}
 
@@ -69,6 +74,7 @@ flowchart TD
 
     subgraph HF [Hugging Face Space - FastAPI Core]
         Backend[AI Router & K-Means Clustering]:::core
+        LogReg[Logistic Regression Wellbeing Model]:::ds
     end
 
     Groq[Groq Llama 4 Scout]:::ai
@@ -83,9 +89,10 @@ flowchart TD
     Final[Final Campaign Export]:::final
     Telegram[Telegram Bot Alerts]:::final
 
-    %% Define routing paths to subgraph borders to prevent interior text overlaps
+    %% Define routing paths
     User -->|JSON Payload| HF
 
+    Backend -->|Training Data| LogReg
     Backend -->|Strategy Prompt| Groq
     Backend -->|Copy Prompt| Gemini
     Backend -->|Visual Prompt| FLUX
@@ -93,6 +100,7 @@ flowchart TD
     Groq -->|Angles| Vercel
     Gemini -->|Copy| Vercel
     FLUX -->|Backgrounds| Vercel
+    LogReg -->|Wellbeing Metrics| Vercel
 
     Compositor -.-> H2C
     
@@ -174,7 +182,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               <span>The Disconnect</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900 dark:text-white leading-tight">
-              Marketing strategy is broken.
+              Marketing strategy is broken without Wellbeing.
             </h2>
             <div className="space-y-6 text-lg text-slate-600 dark:text-slate-300">
               <p>
@@ -182,6 +190,9 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               </p>
               <p>
                 We originally built this as two separate tools—<strong>Persona Pilot</strong> (data) and <strong>Spark Studio</strong> (creative). It created friction. So we tore them down and consolidated them into a unified, highly adaptable single-screen experience.
+              </p>
+              <p>
+                We consolidated them into a unified experience that now includes a <strong>Strategic Wellbeing Dashboard</strong> to monitor the human cost of every campaign.
               </p>
             </div>
           </div>
@@ -231,6 +242,96 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 2.6 NEW SECTION: Wellbeing Model */}
+      <section id="wellbeing" className="snap-start min-h-screen flex items-center justify-center px-6 relative bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+        <div className="max-w-6xl w-full grid lg:grid-cols-2 gap-16 items-center">
+          <div className="order-2 lg:order-1 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-indigo-500/20 rounded-3xl p-10 shadow-2xl">
+            <h3 className="text-3xl font-semibold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+              <BrainCircuit className="text-indigo-500" size={32} />
+              Logistic Regression Insights
+            </h3>
+            <p className="text-slate-600 dark:text-slate-300 text-lg mb-4">
+              Our <strong>Strategic Dashboard</strong> uses a statistical model to predict psychological comfort. By analyzing weights like stigma, support index, and fear of consequences, we provide managers with a "What-If" simulator for team health.
+            </p>
+          </div>
+          <div className="order-1 lg:order-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-sm mb-6">
+              <LineChart size={16} />
+              <span>Predictive Analytics</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900 dark:text-white leading-tight">
+              Human Capital as a Strategic Asset.
+            </h2>
+            <p className="text-lg text-slate-600 dark:text-slate-300">
+              Go beyond marketing metrics. Use our synthetic profiles to simulate how company culture changes impact different employee personas in real-time.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 2.7 DATA SCIENCE VALUE CHAIN - THE CORE ENGINE */}
+      <section id="ds-pipeline" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-500">
+        <div className="max-w-6xl w-full text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-sm mb-4">
+            <BrainCircuit size={16} />
+            <span>Technical Strategy</span>
+          </div>
+          <h2 className="text-4xl font-black text-slate-900 dark:text-white tracking-tight italic">The Data Science Value Chain</h2>
+        </div>
+
+        <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+          
+          {/* STEP 1: ETL */}
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-orange-500/50 transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-4 text-orange-500 border border-orange-500/20">
+              <Database size={24} />
+            </div>
+            <h3 className="text-xl font-black mb-1 text-slate-900 dark:text-white">ETL Pipeline</h3>
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 italic">Data Integrity</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Automated data engineering to transform raw sources into reliable assets through systematic cleaning and statistical imputation.
+            </p>
+          </div>
+
+          {/* STEP 2: EDA */}
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-4 text-blue-500 border border-blue-500/20">
+              <Search size={24} />
+            </div>
+            <h3 className="text-xl font-black mb-1 text-slate-900 dark:text-white">EDA Discovery</h3>
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 italic">Risk Drivers</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Multivariate analysis to isolate key predictors that directly impact workforce wellbeing and creative productivity.
+            </p>
+          </div>
+
+          {/* STEP 3: MODELING */}
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-4 text-purple-500 border border-purple-500/20">
+              <Cpu size={24} />
+            </div>
+            <h3 className="text-xl font-black mb-1 text-slate-900 dark:text-white">Predictive ML</h3>
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 italic">Interpretable AI (XAI)</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Logistic Regression and K-Means models providing full transparency into the root causes of psychological risk.
+            </p>
+          </div>
+
+          {/* STEP 4: ACTION */}
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-4 text-emerald-500 border border-emerald-500/20">
+              <LayoutDashboard size={24} />
+            </div>
+            <h3 className="text-xl font-black mb-1 text-slate-900 dark:text-white">Strategic ROI</h3>
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 italic">Decision Support</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Integrated "What-If" simulations that translate complex science into high-impact human and commercial decisions.
+            </p>
+          </div>
+
         </div>
       </section>
 
@@ -312,6 +413,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
         </div>
 
         <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* 1. Frontend */}
           <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 hover:border-blue-500/50 transition-colors shadow-lg hover:shadow-blue-500/10">
             <div className="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400 border border-blue-500/20">
               <LayoutTemplate size={28} />
@@ -324,6 +426,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             </ul>
           </div>
 
+          {/* 2. Backend */}
           <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 hover:border-green-500/50 transition-colors shadow-lg hover:shadow-green-500/10">
             <div className="w-14 h-14 bg-green-500/10 rounded-2xl flex items-center justify-center mb-6 text-green-600 dark:text-green-400 border border-green-500/20">
               <Server size={28} />
@@ -331,11 +434,12 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Backend</h3>
             <ul className="space-y-4 text-slate-600 dark:text-slate-300 font-medium">
               <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-green-500"></span> Python FastAPI</li>
-              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-green-500"></span> SciKit K-Means</li>
+              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-green-500"></span> RESTful API Core</li>
               <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-green-500"></span> Hugging Face Space</li>
             </ul>
           </div>
 
+          {/* 3. AI Core */}
           <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 hover:border-purple-500/50 transition-colors shadow-lg hover:shadow-purple-500/10">
             <div className="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-6 text-purple-600 dark:text-purple-400 border border-purple-500/20">
               <Cpu size={28} />
@@ -348,15 +452,16 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             </ul>
           </div>
 
+          {/* 4. Data Science & Bot */}
           <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 hover:border-orange-500/50 transition-colors shadow-lg hover:shadow-orange-500/10">
             <div className="w-14 h-14 bg-orange-500/10 rounded-2xl flex items-center justify-center mb-6 text-orange-600 dark:text-orange-400 border border-orange-500/20">
               <GitBranch size={28} />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Ops & Render</h3>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Data Science & Bot</h3>
             <ul className="space-y-4 text-slate-600 dark:text-slate-300 font-medium">
-              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> GitHub Actions CI/CD</li>
-              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> Auto-Sync deploys</li>
-              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> html2canvas Mapper</li>
+              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> Logistic Regression</li>
+              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> K-Means Clustering</li>
+              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> Telegram Bot API</li>
             </ul>
           </div>
         </div>
@@ -396,15 +501,41 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
         </div>
       </section>
 
-      {/* 6. Architecture Diagram */}
+{/* 6. New Architecture Diagram */}
       <section id="architecture" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-20 transition-colors duration-500">
         <div className="max-w-6xl w-full text-center mb-10">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">Architecture Flow</h2>
-          <p className="text-xl text-slate-500 dark:text-slate-400">A visual guide to parallel AI orchestration & Hosting.</p>
+          {/* Updated description to include Data Science */}
+          <p className="text-xl text-slate-500 dark:text-slate-400">
+            A visual guide to parallel AI orchestration & Predictive Data Science.
+          </p>
         </div>
 
         <div className="w-full max-w-5xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 backdrop-blur-sm shadow-2xl overflow-hidden shadow-blue-500/5">
           <MermaidDiagram chart={getArchChart(isDark)} isDark={isDark} />
+        </div>
+
+        {/* New: Technical Legend to explain the two engines */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl w-full">
+          <div className="flex gap-4 items-start">
+            <div className="p-2 rounded-lg bg-blue-500/10 text-blue-500">
+              <Cpu size={20} />
+            </div>
+            <div>
+              <h4 className="font-bold text-slate-900 dark:text-white">Multimodal AI Orchestration</h4>
+              <p className="text-sm text-slate-500">Parallel routing across Groq, Gemini, and FLUX to generate high-fidelity strategy, copy, and visual assets.</p>
+            </div>
+          </div>
+          
+          <div className="flex gap-4 items-start">
+            <div className="p-2 rounded-lg bg-orange-500/10 text-orange-500">
+              <LineChart size={20} />
+            </div>
+            <div>
+              <h4 className="font-bold text-slate-900 dark:text-white">Predictive Wellbeing Engine</h4>
+              <p className="text-sm text-slate-500">Logistic Regression model processing workforce drivers to simulate and predict psychological safety risks.</p>
+            </div>
+          </div>
         </div>
       </section>
 

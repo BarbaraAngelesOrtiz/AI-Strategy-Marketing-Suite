@@ -48,8 +48,8 @@ We moved beyond individual survey questions by constructing latent organizationa
 │   └── analysis/          # Statistical reports and EDA artifacts
 ├── images/                # Visualizations from the EDA process
 ├── src/                   # Modular Python scripts (Cleaning, Analysis, Features)
-├── requirements.txt      # Libraries
-└── notebooks/main.ipynb   # Main orchestration notebook
+├── requirements.txt       # Libraries
+└── notebooks/             # Orchestration (main.ipynb, simulator.ipynb)
 ```
 
 -----

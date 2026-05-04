@@ -71,7 +71,7 @@ export default function App() {
       </nav>
 
       {/* --- MAIN CONTENT --- */}
-      <main className="flex-1 overflow-hidden relative z-10">
+      <main className="flex-1 overflow-y-auto relative z-10">
         <CampaignBuilder />
       </main>
     </div>

@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
-import { Copy, Layers, Check, Zap, Upload, Download, Component, Info, Search, Users, PieChart, Database, FileText, ArrowRight, ArrowLeft, Send, MessageCircle, X, Shield, WifiOff, AlertTriangle, RefreshCw, KeyRound, Eye, EyeOff } from 'lucide-react';
+import { Copy, Layers, Check, Zap, Upload, Download, Component, Info, Search, Users, PieChart, Database, FileText, ArrowRight, ArrowLeft, Send, MessageCircle, X, Shield, WifiOff, AlertTriangle, RefreshCw, KeyRound, Eye, EyeOff, Activity, LayoutDashboard } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import html2canvas from 'html2canvas';
+import StrategicDashboard from './StrategicDashboard';
 
 // --- TOOLTIP LABEL COMPONENT ---
 const FieldLabel = ({ text, tooltip, required }: { text: string, tooltip: string, required?: boolean }) => (
@@ -24,6 +25,9 @@ const FieldLabel = ({ text, tooltip, required }: { text: string, tooltip: string
 export default function CampaignBuilder() {
   // --- UI WIZARD STATE ---
   const [currentStep, setCurrentStep] = useState(1);
+
+  // --- STRATEGIC DASHBOARD STATE ---
+  const [showStrategicDashboard, setShowStrategicDashboard] = useState(false);
 
   // --- UNIFIED STATE CONFIGURATION ---
   const [formData, setFormData] = useState({
@@ -295,17 +299,31 @@ export default function CampaignBuilder() {
 
           {/* --- CAMPAIGNBUILDER BRANDED HEADER --- */}
           <div className="mb-8 pb-6 border-b border-slate-100">
-            <div className="flex justify-between items-start">
-              <div className="animate-in fade-in slide-in-from-left-4 duration-700">
-
-                {/* Bottom Row: Primary Brand Name */}
+            <div className="flex justify-between items-center">
+              <div className="animate-in fade-in slide-in-from-left-4 duration-700 flex items-center gap-4">
                 <h2 className="text-3xl font-black text-slate-900 tracking-tighter flex items-center gap-2">
                   <Layers className="text-blue-600 fill-blue-600/10" size={28} /> Build Your Campaign
                 </h2>
+
+                {/* NEW: DASHBOARD TRIGGER - Appears when CSV is loaded */}
+                {formData.csvData && (
+                  <button 
+                    onClick={() => setShowStrategicDashboard(!showStrategicDashboard)}
+                    className={`
+                      flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all duration-500
+                      ${showStrategicDashboard 
+                        ? 'bg-slate-900 text-white shadow-none' 
+                        : 'bg-indigo-600 text-white shadow-[0_0_20px_rgba(79,70,229,0.4)] hover:shadow-[0_0_30px_rgba(79,70,229,0.6)] animate-pulse'}
+                    `}
+                  >
+                    <LayoutDashboard size={14} /> 
+                    {showStrategicDashboard ? "Hide Insights" : "Launch Strategic Insights"}
+                  </button>
+                )}
               </div>
 
-              {/* Progress Indicator */}
-              <div className="flex flex-col items-end gap-2 pt-2">
+              {/* Progress Indicator*/}
+              <div className="flex flex-col items-end gap-2">
                 <div className="flex gap-1.5">
                   <div className={`h-1.5 w-8 rounded-full transition-all duration-500 ${currentStep === 1 ? 'bg-blue-600' : 'bg-slate-200'}`}></div>
                   <div className={`h-1.5 w-8 rounded-full transition-all duration-500 ${currentStep === 2 ? 'bg-blue-600' : 'bg-slate-200'}`}></div>
@@ -316,6 +334,19 @@ export default function CampaignBuilder() {
               </div>
             </div>
           </div>
+
+          {/* DASHBOARD RENDERER */}
+          {showStrategicDashboard && (
+            <div className="mb-8 animate-in slide-in-from-top-4 duration-500 relative">
+               <button 
+                onClick={() => setShowStrategicDashboard(false)}
+                className="absolute top-4 right-4 z-50 p-2 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-500 transition-colors"
+              >
+                <X size={16} />
+              </button>
+              <StrategicDashboard />
+            </div>
+          )}
 
           <div className="flex-1 space-y-6">
 
