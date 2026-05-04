@@ -17,7 +17,9 @@ import {
   TrendingUp,
   Send,
   HeartPulse, 
-  BrainCircuit 
+  BrainCircuit, 
+  Search,
+  LayoutDashboard
 } from 'lucide-react';
 import mermaid from 'mermaid';
 import { useEffect, useRef, useState } from 'react';
@@ -267,6 +269,69 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               Go beyond marketing metrics. Use our synthetic profiles to simulate how company culture changes impact different employee personas in real-time.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* 2.7 DATA SCIENCE VALUE CHAIN - THE CORE ENGINE */}
+      <section id="ds-pipeline" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-500">
+        <div className="max-w-6xl w-full text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-sm mb-4">
+            <BrainCircuit size={16} />
+            <span>Technical Strategy</span>
+          </div>
+          <h2 className="text-4xl font-black text-slate-900 dark:text-white tracking-tight italic">The Data Science Value Chain</h2>
+        </div>
+
+        <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+          
+          {/* STEP 1: ETL */}
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-orange-500/50 transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-4 text-orange-500 border border-orange-500/20">
+              <Database size={24} />
+            </div>
+            <h3 className="text-xl font-black mb-1 text-slate-900 dark:text-white">ETL Pipeline</h3>
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 italic">Data Integrity</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Automated data engineering to transform raw sources into reliable assets through systematic cleaning and statistical imputation.
+            </p>
+          </div>
+
+          {/* STEP 2: EDA */}
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-4 text-blue-500 border border-blue-500/20">
+              <Search size={24} />
+            </div>
+            <h3 className="text-xl font-black mb-1 text-slate-900 dark:text-white">EDA Discovery</h3>
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 italic">Risk Drivers</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Multivariate analysis to isolate key predictors that directly impact workforce wellbeing and creative productivity.
+            </p>
+          </div>
+
+          {/* STEP 3: MODELING */}
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-4 text-purple-500 border border-purple-500/20">
+              <Cpu size={24} />
+            </div>
+            <h3 className="text-xl font-black mb-1 text-slate-900 dark:text-white">Predictive ML</h3>
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 italic">Interpretable AI (XAI)</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Logistic Regression and K-Means models providing full transparency into the root causes of psychological risk.
+            </p>
+          </div>
+
+          {/* STEP 4: ACTION */}
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-4 text-emerald-500 border border-emerald-500/20">
+              <LayoutDashboard size={24} />
+            </div>
+            <h3 className="text-xl font-black mb-1 text-slate-900 dark:text-white">Strategic ROI</h3>
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 italic">Decision Support</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Integrated "What-If" simulations that translate complex science into high-impact human and commercial decisions.
+            </p>
+          </div>
+
         </div>
       </section>
 
