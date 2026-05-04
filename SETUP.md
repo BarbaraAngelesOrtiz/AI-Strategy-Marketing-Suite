@@ -35,10 +35,11 @@ TELEGRAM_BOT_TOKEN=your_telegram_bot_token_here
 ```
 
 **Frontend Environment (`frontend/.env`):**
-Create a new file named `.env` inside the `frontend/` directory to explicitly link your frontend to your local backend server:
+Create a new file named `.env` inside the `frontend/` directory to explicitly link your frontend to your local backend server and configure your Telegram bot name:
 
 ```env
 VITE_API_URL=http://localhost:8000
+VITE_TELEGRAM_BOT_NAME=@your_bot_username_here
 ```
 
 ## 2. Backend Setup (Terminal 1)

@@ -713,7 +713,7 @@ export default function CampaignBuilder() {
                     <ol className="space-y-1.5">
                       {[
                         "Open Telegram on your phone",
-                        "Search for @campaign_copilot_bot",
+                        `Search for ${import.meta.env.VITE_TELEGRAM_BOT_NAME || "@campaign_copilot_bot"}`,
                         "Tap Start or send /start to activate it",
                       ].map((step, i) => (
                         <li key={i} className="flex items-center gap-2 text-[12px] font-semibold text-slate-700">
@@ -751,8 +751,8 @@ export default function CampaignBuilder() {
                   const borderClass = showFormatError
                     ? 'border-red-400 focus:border-red-500'
                     : telegramVerified === 'valid'
-                    ? 'border-green-400 focus:border-green-500'
-                    : 'border-slate-200 focus:border-blue-600';
+                      ? 'border-green-400 focus:border-green-500'
+                      : 'border-slate-200 focus:border-blue-600';
 
                   return (
                     <>
@@ -859,30 +859,30 @@ export default function CampaignBuilder() {
 
             {/* ---- STEP 5: ERROR ---- */}
             {telegramStep === 'error' && (() => {
-              const isNetwork  = telegramErrorType === 'network';
+              const isNetwork = telegramErrorType === 'network';
               const isInvalidId = telegramErrorType === 'invalid_id';
               const isBotConfig = telegramErrorType === 'bot_config';
 
-              const icon = isNetwork  ? <WifiOff size={28} className="text-white" />
-                         : isInvalidId ? <KeyRound size={28} className="text-white" />
-                         : isBotConfig ? <AlertTriangle size={28} className="text-white" />
-                         : <X size={28} className="text-white" />;
+              const icon = isNetwork ? <WifiOff size={28} className="text-white" />
+                : isInvalidId ? <KeyRound size={28} className="text-white" />
+                  : isBotConfig ? <AlertTriangle size={28} className="text-white" />
+                    : <X size={28} className="text-white" />;
 
               const iconBg = isNetwork ? 'from-orange-400 to-amber-500 shadow-amber-200'
-                           : 'from-red-400 to-rose-500 shadow-red-200';
+                : 'from-red-400 to-rose-500 shadow-red-200';
 
-              const heading = isNetwork   ? 'No Connection'
-                            : isInvalidId ? 'Invalid Chat ID'
-                            : isBotConfig ? 'Bot Not Configured'
-                            : 'Delivery Failed';
+              const heading = isNetwork ? 'No Connection'
+                : isInvalidId ? 'Invalid Chat ID'
+                  : isBotConfig ? 'Bot Not Configured'
+                    : 'Delivery Failed';
 
               const body = isNetwork
                 ? "Can't reach the server. Check your internet connection and try again — your Chat ID is still saved."
                 : isInvalidId
-                ? "That ID wasn't found — double-check it and make sure you've sent /start to the bot."
-                : isBotConfig
-                ? "The Telegram bot token isn't set up on the server. Add TELEGRAM_BOT_TOKEN to your backend .env file."
-                : telegramError || 'Something went wrong. You can retry without re-entering your ID.';
+                  ? "That ID wasn't found — double-check it and make sure you've sent /start to the bot."
+                  : isBotConfig
+                    ? "The Telegram bot token isn't set up on the server. Add TELEGRAM_BOT_TOKEN to your backend .env file."
+                    : telegramError || 'Something went wrong. You can retry without re-entering your ID.';
 
               return (
                 <div className="p-8 flex flex-col items-center text-center">

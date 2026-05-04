@@ -81,12 +81,18 @@ The app needs your personal Chat ID to know where to deliver the preview. To fin
 3. It will immediately reply with your numeric Chat ID (e.g., `123456789`).
 4. Copy that number — you will paste it into the app when you click **Preview on Telegram**.
 
-### Step 4 — Add to your environment file
+### Step 4 — Add to your environment files
 
-Open `backend/.env` and add the following line:
+Open `backend/.env` and add your bot token, and open `frontend/.env` to define your bot's name so the UI can display it dynamically:
 
+**`backend/.env`**:
 ```env
 TELEGRAM_BOT_TOKEN=your_bot_token_here
+```
+
+**`frontend/.env`**:
+```env
+VITE_TELEGRAM_BOT_NAME=@your_bot_username_here
 ```
 
 > **Deploying to Hugging Face Spaces?** Do not put the token directly in any committed file. Instead, go to your Space → **Settings → Secrets** and add `TELEGRAM_BOT_TOKEN` there. The backend will read it automatically at runtime.
