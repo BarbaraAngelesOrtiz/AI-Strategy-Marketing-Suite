@@ -7,13 +7,10 @@ This repository module contains the primary data preparation and feature enginee
 ```text
 retail_analytics/
 ├── data/
-│   ├── processed/
-│   │   └── retail_sales_data.csv     # (Campaign Copilot Input)
 │   └── raw/
 │       └── online_retail_raw.xlsx    # Raw transactional dataset
 └── notebooks/
-    ├── 01_retail_cleaning_eda.ipynb  # Primary cleaning and EDA pipeline
-    └── persona_feasibility_scatter.png
+    └── 01_retail_cleaning_eda.ipynb  # Primary cleaning and EDA pipeline
 ```
 
 ## Technical Rationale & Marketing Logic
@@ -51,8 +48,12 @@ We consolidate sparse transactional data into three core behavioral dimensions (
   - *Formula:* $$ z = \frac{x - \mu}{\sigma} $$
 - **Marketing Logic:** Recency (days) and Monetary (dollars) operate on vastly different scales than Frequency (single digits). Normalizing the data ensures that no single operational metric disproportionately dominates the distancing algorithms used during segmentation.
 
-## Project Alignment: Campaign Copilot Backend
+## Using the Output with Campaign Copilot
 
-The output of this pipeline is the canonical `retail_sales_data.csv` (saved directly into the `processed` data layer). 
+The output of this pipeline is the processed `retail_sales_data.csv`, saved into the `data/processed/` directory after running the notebook.
 
-This pre-processed matrix serves as the direct input dependency for the Campaign Copilot backend module. By providing an aggregated, statistically clean baseline of consumer groups, it ensures the upstream K-Means clustering models can efficiently map distinct centroids. The Campaign Copilot's Generative AI features then consume these distinct personas to draft hyper-automated, highly personalized email outreach.
+To test the full Campaign Copilot platform with this data:
+1. Run all cells in `notebooks/01_retail_cleaning_eda.ipynb`
+2. Locate the generated CSV at `data/processed/retail_sales_data.csv`
+3. Upload it directly into the Campaign Builder's CSV upload field
+4. The platform will automatically trigger K-Means audience clustering, generate AI Personas, and populate the Data Insights Dashboard

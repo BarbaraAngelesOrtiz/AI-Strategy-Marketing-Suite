@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
-import { Copy, Layers, Check, Zap, Upload, Download, Component, Info, Search, Users, PieChart, Database, FileText, ArrowRight, ArrowLeft, Send, MessageCircle, X, Shield, WifiOff, AlertTriangle, RefreshCw, KeyRound, Eye, EyeOff, Activity, LayoutDashboard } from 'lucide-react';
+import { Copy, Layers, Check, Zap, Upload, Download, Component, Info, Search, Users, PieChart, Database, FileText, ArrowRight, ArrowLeft, Send, MessageCircle, X, Shield, WifiOff, AlertTriangle, RefreshCw, KeyRound, Eye, EyeOff, Activity, LayoutDashboard, BarChart } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import html2canvas from 'html2canvas';
-import StrategicDashboard from './StrategicDashboard';
+import MentalHealthDashboard from './MentalHealthDashboard';
+import RetailDashboard from './RetailDashboard';
 
 // --- TOOLTIP LABEL COMPONENT ---
 const FieldLabel = ({ text, tooltip, required }: { text: string, tooltip: string, required?: boolean }) => (
@@ -25,9 +26,7 @@ const FieldLabel = ({ text, tooltip, required }: { text: string, tooltip: string
 export default function CampaignBuilder() {
   // --- UI WIZARD STATE ---
   const [currentStep, setCurrentStep] = useState(1);
-
-  // --- STRATEGIC DASHBOARD STATE ---
-  const [showStrategicDashboard, setShowStrategicDashboard] = useState(false);
+  const [showInsightsDashboard, setShowInsightsDashboard] = useState(false);
 
   // --- UNIFIED STATE CONFIGURATION ---
   const [formData, setFormData] = useState({
@@ -40,6 +39,7 @@ export default function CampaignBuilder() {
     targetAudience: '',
     format: 'Email Campaign',
     csvData: '',
+    csvFileName: '',
     toneMode: 'preset' as 'preset' | 'reference',
     tonePreset: 'Professional',
     toneSampleText: '',
@@ -304,22 +304,6 @@ export default function CampaignBuilder() {
                 <h2 className="text-3xl font-black text-slate-900 tracking-tighter flex items-center gap-2">
                   <Layers className="text-blue-600 fill-blue-600/10" size={28} /> Build Your Campaign
                 </h2>
-
-                {/* NEW: DASHBOARD TRIGGER - Appears when CSV is loaded */}
-                {formData.csvData && (
-                  <button 
-                    onClick={() => setShowStrategicDashboard(!showStrategicDashboard)}
-                    className={`
-                      flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all duration-500
-                      ${showStrategicDashboard 
-                        ? 'bg-slate-900 text-white shadow-none' 
-                        : 'bg-indigo-600 text-white shadow-[0_0_20px_rgba(79,70,229,0.4)] hover:shadow-[0_0_30px_rgba(79,70,229,0.6)] animate-pulse'}
-                    `}
-                  >
-                    <LayoutDashboard size={14} /> 
-                    {showStrategicDashboard ? "Hide Insights" : "Launch Strategic Insights"}
-                  </button>
-                )}
               </div>
 
               {/* Progress Indicator*/}
@@ -335,18 +319,7 @@ export default function CampaignBuilder() {
             </div>
           </div>
 
-          {/* DASHBOARD RENDERER */}
-          {showStrategicDashboard && (
-            <div className="mb-8 animate-in slide-in-from-top-4 duration-500 relative">
-               <button 
-                onClick={() => setShowStrategicDashboard(false)}
-                className="absolute top-4 right-4 z-50 p-2 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-500 transition-colors"
-              >
-                <X size={16} />
-              </button>
-              <StrategicDashboard />
-            </div>
-          )}
+
 
           <div className="flex-1 space-y-6">
 
@@ -371,7 +344,7 @@ export default function CampaignBuilder() {
                         const file = e.target.files?.[0];
                         if (file) {
                           const reader = new FileReader();
-                          reader.onload = (event) => setFormData({ ...formData, csvData: event.target?.result as string });
+                          reader.onload = (event) => setFormData({ ...formData, csvData: event.target?.result as string, csvFileName: file.name });
                           reader.readAsText(file);
                         }
                       }} />
@@ -380,6 +353,19 @@ export default function CampaignBuilder() {
                       {isAnalyzing ? "Analyzing..." : <><Search size={14} /> Analyze</>}
                     </button>
                   </div>
+
+                  {/* DASHBOARD TRIGGER - Neatly nested under the dataset actions */}
+                  {formData.csvData && (
+                    <div className="mt-4 pt-4 border-t border-slate-200 animate-in fade-in slide-in-from-top-2 duration-300">
+                      <button
+                        onClick={() => setShowInsightsDashboard(true)}
+                        className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 shadow-sm"
+                      >
+                        <BarChart size={14} className="text-indigo-500" />
+                        View Data Insights
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 <div>
@@ -389,19 +375,19 @@ export default function CampaignBuilder() {
 
                 <div>
                   <div className="grid grid-cols-2 gap-4">
-                    <div>
+                    <div className="flex flex-col justify-end">
                       <FieldLabel text="Marketing Occasion" tooltip="The specific event, season, or holiday driving this campaign." />
-                      <input value={formData.occasion} onChange={(e) => setFormData({ ...formData, occasion: e.target.value })} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., Easter, Black Friday, Workshop" />
+                      <input value={formData.occasion} onChange={(e) => setFormData({ ...formData, occasion: e.target.value })} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500 mt-auto" placeholder="e.g., Easter, Black Friday, Workshop" />
                     </div>
-                    <div>
-                      <FieldLabel text="Audience Persona" tooltip="Who you are targeting. The more specific, the better the AI can tailor the copy and visuals." required={true} />
+                    <div className="flex flex-col justify-end">
+                      <FieldLabel text="AI-Discovered Micro-Clusters" tooltip="Who you are targeting. The AI uses unsupervised learning to find hidden cohorts. The more specific, the better the AI can tailor the copy." required={true} />
                       {availablePersonas.length > 0 ? (
-                        <select value={formData.targetAudience} onChange={(e) => setFormData({ ...formData, targetAudience: e.target.value })} className="w-full px-4 py-3 border-2 border-blue-500 rounded-xl bg-blue-50 font-bold text-blue-700 outline-none">
-                          <option value="">Select AI Persona...</option>
+                        <select value={formData.targetAudience} onChange={(e) => setFormData({ ...formData, targetAudience: e.target.value })} className="w-full px-4 py-3 border-2 border-blue-500 rounded-xl bg-blue-50 font-bold text-blue-700 outline-none mt-auto">
+                          <option value="">Select AI Micro-Cluster...</option>
                           {availablePersonas.map((p) => <option key={p.name} value={p.name}>{p.name}</option>)}
                         </select>
                       ) : (
-                        <input value={formData.targetAudience} onChange={(e) => setFormData({ ...formData, targetAudience: e.target.value })} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., Young Professionals, Families" />
+                        <input value={formData.targetAudience} onChange={(e) => setFormData({ ...formData, targetAudience: e.target.value })} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500 mt-auto" placeholder="e.g., Young Professionals, Families" />
                       )}
                     </div>
                   </div>
@@ -418,15 +404,15 @@ export default function CampaignBuilder() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
-                  <div>
+                  <div className="flex flex-col justify-end">
                     <FieldLabel text="Growth Objective" tooltip="The primary business goal for this generated campaign." />
-                    <select value={formData.strategicGoal} onChange={(e) => setFormData({ ...formData, strategicGoal: e.target.value })} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 font-bold outline-none">
+                    <select value={formData.strategicGoal} onChange={(e) => setFormData({ ...formData, strategicGoal: e.target.value })} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 font-bold outline-none mt-auto">
                       <option>Awareness</option><option>Lead Generation</option><option>Acquisition</option><option>Conversion / Sales</option><option>Retention</option><option>Re-Engagement</option>
                     </select>
                   </div>
-                  <div>
+                  <div className="flex flex-col justify-end">
                     <FieldLabel text="Distribution Channel" tooltip="Where this campaign will live. This changes the length, structure, and formatting of the generated text." required={true} />
-                    <select value={formData.format} onChange={(e) => setFormData({ ...formData, format: e.target.value })} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 font-bold outline-none">
+                    <select value={formData.format} onChange={(e) => setFormData({ ...formData, format: e.target.value })} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 font-bold outline-none mt-auto">
                       <option>Email Campaign</option><option>Social Media Ad (FB/IG)</option><option>LinkedIn Post</option><option>Print Flyer / Poster</option><option>SMS Promo</option>
                     </select>
                   </div>
@@ -565,14 +551,13 @@ export default function CampaignBuilder() {
                 )}
               </div>
 
-              <div className="border-t border-slate-100 pt-6" />
             </div>
           )}
 
           {/* SECTION 2: Final Campaign Assets */}
           {generatedContent && (
-            <div className={`${availablePersonas.length > 0 ? 'pt-8 border-t border-slate-200' : ''}`}>
-              <div className="flex justify-between items-center mb-8">
+            <div className={`${availablePersonas.length > 0 ? 'pt-6 border-t border-slate-200' : ''}`}>
+              <div className="flex justify-between items-center mb-4">
                 <h3 className="text-3xl font-black text-slate-900 tracking-tighter italic uppercase flex items-center gap-2">
                   <Component className="text-blue-500" /> Assets
                 </h3>
@@ -970,6 +955,38 @@ export default function CampaignBuilder() {
         </div>
       )}
       {/* ===== END TELEGRAM MODAL ===== */}
+
+      {/* DATA INSIGHTS SLIDING DRAWER */}
+      {showInsightsDashboard && (
+        <div className="fixed inset-0 z-[100] flex justify-end bg-slate-900/40 backdrop-blur-sm transition-opacity">
+          <div className="w-full max-w-4xl h-full bg-slate-50 shadow-2xl overflow-y-auto animate-in slide-in-from-right duration-500 flex flex-col">
+            <div className="sticky top-0 z-10 flex justify-between items-center p-6 bg-slate-50 border-b border-slate-200">
+              <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
+                <BarChart className="text-indigo-600" /> Data Insights
+              </h2>
+              <button
+                onClick={() => setShowInsightsDashboard(false)}
+                className="p-2 bg-slate-200 hover:bg-slate-300 rounded-full text-slate-600 transition-colors"
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <div className="p-6">
+              {formData.csvFileName.toLowerCase().includes('retail') ? (
+                <RetailDashboard />
+              ) : formData.csvFileName.toLowerCase().includes('mental') ? (
+                <MentalHealthDashboard />
+              ) : (
+                <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm">
+                  <Database size={48} className="mx-auto text-slate-300 mb-4" />
+                  <h3 className="text-xl font-black text-slate-800 uppercase tracking-tight mb-2">Data Insights</h3>
+                  <p className="text-sm text-slate-500 font-medium">A specialized dashboard for this dataset is currently being built.</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );

@@ -43,10 +43,7 @@ We moved beyond individual survey questions by constructing latent organizationa
 
 ```bash
 ├── data/
-│   ├── raw/               # Original survey data
-│   ├── processed/         # Silver (Cleaned) & Gold (Features) layers
-│   └── analysis/          # Statistical reports and EDA artifacts
-├── images/                # Visualizations from the EDA process
+│   └── raw/               # Original survey data
 ├── src/                   # Modular Python scripts (Cleaning, Analysis, Features)
 ├── requirements.txt       # Libraries
 └── notebooks/             # Orchestration (main.ipynb, simulator.ipynb)
@@ -85,7 +82,10 @@ The pipeline generates a set of artifacts used for analytical decision-making:
     pip install -r requirements.txt
     ```
 3.  **Run the Pipeline:**
-    Open `main.ipynb` and execute all cells to reproduce the cleaning and EDA phases.
+    Open `main.ipynb` and execute all cells to reproduce the cleaning and EDA phases. The processed output will be saved automatically into `data/processed/`.
+
+4.  **Test with Campaign Copilot:**
+    Upload the generated CSV from `data/processed/mental_health_features.csv` directly into the Campaign Builder's CSV upload field to trigger audience clustering, persona generation, and the Data Insights Dashboard.
 
 -----
 
@@ -100,7 +100,7 @@ The pipeline generates a set of artifacts used for analytical decision-making:
 ![Status](https://img.shields.io/badge/Status-Completed-success) 
 ![Reproducible](https://img.shields.io/badge/Reproducible-Yes-brightgreen)
 
-![WAI Ireland](https://img.shields.io/badge/WAI%20Challenge-yellow) 📅 April 2026
+![WAI Ireland](https://img.shields.io/badge/WAI%20Challenge-yellow) 📅 May 2026
 
 ![Data Cleaning](https://img.shields.io/badge/Data%20Cleaning-ETL-lightgrey)
 ![EDA](https://img.shields.io/badge/Exploratory%20Data%20Analysis-orange)

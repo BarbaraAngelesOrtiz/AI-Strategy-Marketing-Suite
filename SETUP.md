@@ -29,7 +29,7 @@ FLUX_MODEL=black-forest-labs/FLUX.1-schnell
 GROQ_API_KEY=your_groq_api_key_here
 GROQ_MODEL=meta-llama/llama-4-scout-17b-16e-instruct
 
-# Telegram Bot (Campaign Preview & Pulse Monitor Alerts)
+# Telegram Bot (Campaign Preview)
 # See API_SETUP_GUIDE.md → Section 4 for how to create your own bot via @BotFather
 TELEGRAM_BOT_TOKEN=your_telegram_bot_token_here
 ```
