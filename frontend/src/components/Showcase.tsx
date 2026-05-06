@@ -7,110 +7,24 @@ import {
   ArrowRight,
   MonitorPlay,
   LineChart,
-  Building2,
   Server,
   LayoutTemplate,
   Database,
-  GitBranch,
   SplitSquareHorizontal,
   Globe,
   TrendingUp,
-  Send
+  Send,
+  BrainCircuit,
+  Search,
+  LayoutDashboard,
+  BellRing,
+  Bot,
+  GitBranch,
+  Workflow
 } from 'lucide-react';
-import mermaid from 'mermaid';
-import { useEffect, useRef, useState } from 'react';
-
-const MermaidDiagram = ({ chart, isDark }: { chart: string, isDark: boolean }) => {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    mermaid.initialize({
-      startOnLoad: false,
-      theme: isDark ? 'dark' : 'default',
-      themeVariables: isDark ? {
-        fontFamily: 'inherit',
-        primaryColor: '#0f172a',
-        primaryBorderColor: '#3b82f6',
-        primaryTextColor: '#f8fafc',
-        lineColor: '#64748b',
-      } : {
-        fontFamily: 'inherit',
-        primaryColor: '#ffffff',
-        primaryBorderColor: '#3b82f6',
-        primaryTextColor: '#0f172a',
-        lineColor: '#94a3b8',
-      }
-    });
-
-    if (ref.current) {
-      // Use a randomized ID so Vite's Hot Module Reloading (HMR) doesn't crash the renderer
-      const id = `mermaid-arch-diagram-${Math.round(Math.random() * 100000)}`;
-      mermaid.render(id, chart).then((result) => {
-        if (ref.current) {
-          ref.current.innerHTML = result.svg;
-        }
-      }).catch(e => console.error("Mermaid rendering error:", e));
-    }
-  }, [chart, isDark]);
-
-  return <div ref={ref} className="w-full flex justify-center mt-10 overflow-x-auto" />;
-};
-
-const getArchChart = (isDark: boolean) => `
-flowchart TD
-    classDef user fill:${isDark ? '#0f172a' : '#ffffff'},stroke:#3b82f6,stroke-width:2px,color:${isDark ? '#f8fafc' : '#0f172a'}
-    classDef core fill:${isDark ? '#0f172a' : '#ffffff'},stroke:#22c55e,stroke-width:2px,color:${isDark ? '#f8fafc' : '#0f172a'}
-    classDef ai fill:${isDark ? '#0f172a' : '#ffffff'},stroke:#a855f7,stroke-width:2px,color:${isDark ? '#f8fafc' : '#0f172a'}
-    classDef render fill:${isDark ? '#0f172a' : '#ffffff'},stroke:#f97316,stroke-width:2px,color:${isDark ? '#f8fafc' : '#0f172a'}
-    classDef final fill:${isDark ? '#0f172a' : '#ffffff'},stroke:#ec4899,stroke-width:3px,color:${isDark ? '#f8fafc' : '#0f172a'}
-
-    %% Define geometry & subgraphs first
-    User[User Input: Manual OR CSV Upload]:::user
-
-    subgraph HF [Hugging Face Space - FastAPI Core]
-        Backend[AI Router & K-Means Clustering]:::core
-    end
-
-    Groq[Groq Llama 4 Scout]:::ai
-    Gemini[Gemini 2.5 Flash]:::ai
-    FLUX[Hugging Face: FLUX]:::ai
-
-    subgraph Vercel [Vercel Edge - React UI]
-        Compositor[Dynamic UI Composer]:::render
-        H2C[html2canvas DOM Mapper]:::render
-    end
-    
-    Final[Final Campaign Export]:::final
-    Telegram[Telegram Bot Alerts]:::final
-
-    %% Define routing paths to subgraph borders to prevent interior text overlaps
-    User -->|JSON Payload| HF
-
-    Backend -->|Strategy Prompt| Groq
-    Backend -->|Copy Prompt| Gemini
-    Backend -->|Visual Prompt| FLUX
-    
-    Groq -->|Angles| Vercel
-    Gemini -->|Copy| Vercel
-    FLUX -->|Backgrounds| Vercel
-
-    Compositor -.-> H2C
-    
-    H2C -->|Artifact-Free PNG Download| Final
-    Final -.->|Live Notification| Telegram
-`;
+import { useEffect } from 'react';
 
 export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
-  const [isDark, setIsDark] = useState(
-    typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)').matches : true
-  );
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (e: MediaQueryListEvent) => setIsDark(e.matches);
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
 
   const scrollToNext = (id: string) => {
     const el = document.getElementById(id);
@@ -124,15 +38,12 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
       <section id="hero" className="snap-start min-h-screen flex flex-col justify-center items-center relative px-6 text-center z-10 w-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-100 via-slate-50 to-white dark:from-blue-900/20 dark:via-slate-900 dark:to-slate-950 transition-colors duration-500">
         <div className="absolute inset-0 opacity-5 dark:opacity-10 bg-[url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center mix-blend-overlay"></div>
         <div className="z-10 max-w-5xl max-h-full">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-sm mb-8 animate-pulse shadow-[0_0_15px_rgba(59,130,246,0.2)]">
-            <Sparkles size={16} />
-            <span>Demo Day Presentation</span>
-          </div>
-          <h1 className="text-6xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-500 to-slate-800 dark:from-blue-400 dark:via-cyan-300 dark:to-white tracking-tight mb-6 drop-shadow-lg">
+
+          <h1 className="text-6xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-500 to-slate-800 dark:from-blue-400 dark:via-cyan-300 dark:to-white tracking-tight pb-4 mb-2 drop-shadow-lg">
             Campaign Copilot
           </h1>
           <p className="text-xl md:text-3xl text-slate-600 dark:text-slate-300 font-light mb-12 tracking-wide">
-            Where <span className="text-slate-900 dark:text-white font-semibold">Audience Intelligence</span> meets <span className="text-slate-900 dark:text-white font-semibold">Creative Execution</span>.
+            Where <span className="text-slate-900 dark:text-white font-semibold">Brand Vision</span> meets <span className="text-slate-900 dark:text-white font-semibold">Creative Execution</span>.
           </p>
 
           <div className="flex flex-col items-center gap-6 mb-16">
@@ -145,28 +56,56 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             </button>
           </div>
 
-          <div className="pt-10 border-t border-slate-200 dark:border-slate-800/80 mt-8 w-full max-w-3xl mx-auto">
-            <p className="text-base text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-center gap-2 leading-relaxed">
-              <Users size={18} className="text-blue-500 dark:text-blue-400" />
-              Built with <span className="text-red-500">❤️</span> by{' '}
-              <strong className="text-slate-800 dark:text-slate-200">Sheetal Padmanabhan</strong>,{' '}
-              <strong className="text-slate-800 dark:text-slate-200">Fatima</strong>, &{' '}
-              <strong className="text-slate-800 dark:text-slate-200">Barbara</strong>{' '}
-              <span className="mx-2 opacity-50">•</span>
-              Mentor: <strong className="text-slate-800 dark:text-slate-200">Meghana</strong>
-            </p>
-          </div>
+
         </div>
 
         <div
-          onClick={() => scrollToNext('problem')}
+          onClick={() => scrollToNext('team')}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce cursor-pointer opacity-70 hover:opacity-100 transition-opacity"
         >
           <ArrowRight size={24} className="transform rotate-90 text-blue-500 dark:text-blue-400" />
         </div>
       </section>
 
-      {/* 2. The Problem & Solution */}
+      {/* 2. Meet the Team */}
+      <section id="team" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 relative bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-20 transition-colors duration-500">
+        <div className="max-w-6xl w-full text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">Meet the Team</h2>
+          <p className="text-xl text-slate-500 dark:text-slate-400">The minds behind Campaign Copilot.</p>
+        </div>
+
+        <div className="max-w-5xl w-full flex flex-col gap-10">
+          {/* Mentor */}
+          <div className="flex justify-center">
+            <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 flex flex-col items-center text-center shadow-lg hover:-translate-y-2 transition-transform duration-300 w-full max-w-sm">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-orange-500 to-amber-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800">M</div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Meghana Rathi</h3>
+              <p className="text-orange-600 dark:text-orange-400 text-sm font-semibold uppercase tracking-widest mb-4">Mentor</p>
+            </div>
+          </div>
+
+          {/* Team Members */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 flex flex-col items-center text-center shadow-lg hover:-translate-y-2 transition-transform duration-300">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800">SP</div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Sheetal Padmanabhan</h3>
+              <p className="text-blue-600 dark:text-blue-400 text-sm font-semibold uppercase tracking-widest mb-4">Gen AI & Full Stack</p>
+            </div>
+            <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 flex flex-col items-center text-center shadow-lg hover:-translate-y-2 transition-transform duration-300">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-purple-500 to-pink-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800">F</div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Fatimah Ujunwa</h3>
+              <p className="text-purple-600 dark:text-purple-400 text-sm font-semibold uppercase tracking-widest mb-4">Telegram Bot & Integration</p>
+            </div>
+            <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 flex flex-col items-center text-center shadow-lg hover:-translate-y-2 transition-transform duration-300">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800">B</div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Barbara Ortiz</h3>
+              <p className="text-emerald-600 dark:text-emerald-400 text-sm font-semibold uppercase tracking-widest mb-4">Data Science & ML</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. The Problem & Solution */}
       <section id="problem" className="snap-start min-h-screen flex items-center justify-center px-6 relative bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-500">
         <div className="max-w-6xl w-full grid lg:grid-cols-2 gap-16 items-center z-10">
           <div>
@@ -174,14 +113,17 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               <span>The Disconnect</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900 dark:text-white leading-tight">
-              Marketing strategy is broken.
+              Translating vision into execution shouldn't be a bottleneck.
             </h2>
             <div className="space-y-6 text-lg text-slate-600 dark:text-slate-300">
               <p>
-                Marketing strategy and creative execution are fundamentally disconnected. Teams juggle massive spreadsheets for analysis while manually prompting creative AI in isolated silos.
+                Marketing teams often struggle to turn raw ideas into cohesive campaigns. Translating a product's unique value, target audience, and specific objectives into compelling creative assets usually requires juggling multiple tools, prompts, and platforms.
               </p>
               <p>
-                We originally built this as two separate tools—<strong>Persona Pilot</strong> (data) and <strong>Spark Studio</strong> (creative). It created friction. So we tore them down and consolidated them into a unified, highly adaptable single-screen experience.
+                <strong>Campaign Copilot</strong> bridges this gap. It serves as a comprehensive campaign generation engine designed to take your core requirements, from brand voice and specific objectives to target channels and visual aesthetics and instantly craft tailored marketing strategies.
+              </p>
+              <p>
+                Whether you prefer to manually define these parameters or leverage our added data-upload feature to automatically extract insights from your customer datasets, we provide a seamless workflow that transforms your inputs directly into ready-to-publish assets.
               </p>
             </div>
           </div>
@@ -192,7 +134,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               The Unified Workflow
             </h3>
             <p className="text-slate-600 dark:text-slate-300 relative z-10 text-lg leading-relaxed">
-              Campaign Copilot solves this. We seamlessly combine granular audience data, cognitive psychological profiling, and multimodal AI orchestration to auto-generate personalized, ready-to-publish assets dynamically in one window.
+              Campaign Copilot solves this disconnect. By intuitively capturing your campaign objectives, audience details, and creative parameters, our multimodal AI orchestration dynamically generates personalised assets in a single, unified window.
             </p>
           </div>
         </div>
@@ -205,10 +147,10 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             <div className="absolute -top-20 -left-20 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl"></div>
             <h3 className="text-3xl font-semibold text-slate-900 dark:text-white mb-6 flex items-center gap-3 relative z-10">
               <Database className="text-indigo-500 dark:text-indigo-400" size={32} />
-              Data-Driven K-Means
+              Enterprise Data Mode
             </h3>
             <p className="text-slate-600 dark:text-slate-300 relative z-10 text-lg leading-relaxed mb-4">
-              Upload your customer CSV and hit analyze. Our backend spins up a highly optimized <strong className="text-slate-900 dark:text-white">k-means clustering model</strong>, automatically calculating the perfect 'k' via an elbow curve to discover true persona clusters native to your actual dataset.
+              For larger organizations with existing datasets, upload your customer CSV and hit analyse. As an added feature, our backend spins up a highly optimised <strong className="text-slate-900 dark:text-white">unsupervised learning model</strong> to discover true persona clusters native to your actual dataset, bypassing manual input.
             </p>
           </div>
           <div className="order-1 lg:order-2">
@@ -224,13 +166,106 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
                 A great tool shouldn't force you into a linear workflow. Our system dynamically morphs based on what you have.
               </p>
               <p>
-                <strong className="text-slate-900 dark:text-white">Manual Mode:</strong> Building from intuition? Just select your exact demographic fields, psychological traits, and target aesthetics on our dynamic form to generate assets on the fly.
+                <strong className="text-slate-900 dark:text-white">Manual Generation:</strong> The core of our platform. Simply describe your product, campaign objectives, audience, and creative details. You can even upload reference documents to automatically extract your brand's unique color profile and voice, bypassing predefined options to generate hyper-personalised assets on the fly.
               </p>
               <p>
-                <strong className="text-slate-900 dark:text-white">Data-Driven Mode:</strong> Let the math do the talking via automated clustering, turning raw rows into beautiful marketing assets in seconds.
+                <strong className="text-slate-900 dark:text-white">Data-Driven Mode:</strong> An added layer of intelligence. Let the math do the talking via automated clustering, turning raw customer rows into targeted marketing assets in seconds.
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 2.6 SECTION: Predictive Analytics Engine */}
+      <section id="predictive-analytics" className="snap-start min-h-screen flex items-center justify-center px-6 relative bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+        <div className="max-w-6xl w-full grid lg:grid-cols-2 gap-16 items-center">
+          <div className="order-2 lg:order-1 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-indigo-500/20 rounded-3xl p-10 shadow-2xl">
+            <h3 className="text-3xl font-semibold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+              <BrainCircuit className="text-indigo-500" size={32} />
+              Dynamic Insights
+            </h3>
+            <p className="text-slate-600 dark:text-slate-300 text-lg mb-4">
+              Our <strong>Insights Dashboard</strong> dynamically adapts to your data schema. Whether you are computing Retail RFM clusters or analyzing Mental Health survey patterns, the platform provides interactive metrics and segmentation tailored exactly to your dataset.
+            </p>
+          </div>
+          <div className="order-1 lg:order-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-sm mb-6">
+              <LineChart size={16} />
+              <span>Predictive Analytics</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900 dark:text-white leading-tight">
+              Data as a Strategic Asset.
+            </h2>
+            <p className="text-lg text-slate-600 dark:text-slate-300">
+              Go beyond simple vanity metrics. Use pre-defined business cohorts to simulate how strategic changes impact your distinct personas in real-time, instantly routing those insights into the Campaign Builder.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 2.7 THE ENTERPRISE DATA PIPELINE */}
+      <section id="ds-pipeline" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-500">
+        <div className="max-w-6xl w-full text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-sm mb-4">
+            <Database size={16} />
+            <span>Advanced Capabilities</span>
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white tracking-tight">The Enterprise Data Pipeline</h2>
+          <p className="text-lg text-slate-500 dark:text-slate-400 mt-4 max-w-3xl mx-auto">
+            For organisations utilising the Data-Driven Mode, our backend architecture handles the heavy lifting, from raw CSVs to actionable customer clusters.
+          </p>
+        </div>
+
+        <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+
+          {/* STEP 1: ETL */}
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-orange-500/50 transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-4 text-orange-500 border border-orange-500/20">
+              <Database size={24} />
+            </div>
+            <h3 className="text-2xl font-bold mb-1 text-slate-900 dark:text-white">ETL Pipeline</h3>
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">Data Integrity</p>
+            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Automated data engineering to transform raw sources into reliable assets through systematic cleaning and statistical imputation.
+            </p>
+          </div>
+
+          {/* STEP 2: EDA */}
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-4 text-blue-500 border border-blue-500/20">
+              <Search size={24} />
+            </div>
+            <h3 className="text-2xl font-bold mb-1 text-slate-900 dark:text-white">EDA Discovery</h3>
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">Pattern Recognition</p>
+            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Multivariate analysis to isolate key predictors and correlated variables that directly impact your target business metrics and campaign ROI.
+            </p>
+          </div>
+
+          {/* STEP 3: MODELING */}
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-4 text-purple-500 border border-purple-500/20">
+              <Cpu size={24} />
+            </div>
+            <h3 className="text-2xl font-bold mb-1 text-slate-900 dark:text-white">Predictive ML</h3>
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">Unsupervised Learning</p>
+            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Robust models (like Logistic Regression and K-Means) providing full transparency into the root causes of customer behaviour and business risk.
+            </p>
+          </div>
+
+          {/* STEP 4: ACTION */}
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-4 text-emerald-500 border border-emerald-500/20">
+              <LayoutDashboard size={24} />
+            </div>
+            <h3 className="text-2xl font-bold mb-1 text-slate-900 dark:text-white">Strategic ROI</h3>
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">Decision Support</p>
+            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Integrated "What-If" simulations that translate complex science into high-impact human and commercial decisions.
+            </p>
+          </div>
+
         </div>
       </section>
 
@@ -238,7 +273,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
       <section id="demo" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-500">
         <div className="max-w-6xl w-full text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">See It In Action</h2>
-          <p className="text-xl text-slate-500 dark:text-slate-400">Our 5-minute showcase of Campaign Copilot capabilities.</p>
+          <p className="text-xl text-slate-500 dark:text-slate-400">Our showcase of Campaign Copilot capabilities.</p>
         </div>
 
         <div className="w-full max-w-5xl aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 shadow-2xl relative group transition-transform hover:scale-[1.02] duration-500 ease-out">
@@ -282,7 +317,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             <div className="w-16 h-16 rounded-2xl bg-cyan-500/10 flex items-center justify-center mb-6 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
               <Globe size={32} />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Democratized Access</h3>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Democratised Access</h3>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">Designed for pure scale. Whether you are a solo home-business owner who doesn't know Photoshop, or an enterprise marketing team testing 50 variants a day, the platform automatically adapts to your exact skill level.</p>
           </div>
 
@@ -291,7 +326,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               <TrendingUp size={32} />
             </div>
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Immediate ROI</h3>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">Traditional campaigns require graphic designers, data analysts, and copywriters—taking weeks and thousands of dollars. We condense that exact pipeline into <strong>45 seconds</strong> for pennies in computational costs.</p>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">Traditional campaigns require graphic designers, data analysts, and copywriters, taking weeks and thousands of dollars. We condense that exact pipeline into <strong>45 seconds</strong> for pennies in computational costs.</p>
           </div>
 
           <div className="bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-10 flex flex-col items-start hover:-translate-y-2 transition-transform duration-300 shadow-xl hover:shadow-blue-900/20 hover:border-blue-500/30">
@@ -312,6 +347,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
         </div>
 
         <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* 1. Frontend */}
           <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 hover:border-blue-500/50 transition-colors shadow-lg hover:shadow-blue-500/10">
             <div className="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400 border border-blue-500/20">
               <LayoutTemplate size={28} />
@@ -324,6 +360,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             </ul>
           </div>
 
+          {/* 2. Backend */}
           <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 hover:border-green-500/50 transition-colors shadow-lg hover:shadow-green-500/10">
             <div className="w-14 h-14 bg-green-500/10 rounded-2xl flex items-center justify-center mb-6 text-green-600 dark:text-green-400 border border-green-500/20">
               <Server size={28} />
@@ -331,11 +368,12 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Backend</h3>
             <ul className="space-y-4 text-slate-600 dark:text-slate-300 font-medium">
               <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-green-500"></span> Python FastAPI</li>
-              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-green-500"></span> SciKit K-Means</li>
+              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-green-500"></span> RESTful API Core</li>
               <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-green-500"></span> Hugging Face Space</li>
             </ul>
           </div>
 
+          {/* 3. AI Core */}
           <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 hover:border-purple-500/50 transition-colors shadow-lg hover:shadow-purple-500/10">
             <div className="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-6 text-purple-600 dark:text-purple-400 border border-purple-500/20">
               <Cpu size={28} />
@@ -348,15 +386,16 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             </ul>
           </div>
 
+          {/* 4. Data Science & Bot */}
           <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 hover:border-orange-500/50 transition-colors shadow-lg hover:shadow-orange-500/10">
             <div className="w-14 h-14 bg-orange-500/10 rounded-2xl flex items-center justify-center mb-6 text-orange-600 dark:text-orange-400 border border-orange-500/20">
               <GitBranch size={28} />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Ops & Render</h3>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Data Science & Bot</h3>
             <ul className="space-y-4 text-slate-600 dark:text-slate-300 font-medium">
-              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> GitHub Actions CI/CD</li>
-              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> Auto-Sync deploys</li>
-              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> html2canvas Mapper</li>
+              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> K-Means Clustering</li>
+              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> Logistic Regression</li>
+              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> Telegram Bot API</li>
             </ul>
           </div>
         </div>
@@ -377,38 +416,110 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
           <div className="space-y-12 text-lg text-slate-600 dark:text-slate-300 border-l-2 border-slate-300 dark:border-slate-800 pl-8 relative ml-4">
             <div className="relative group">
               <div className="absolute -left-[43px] top-1.5 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-900 border-[3px] border-blue-500 group-hover:scale-125 transition-transform shadow-[0_0_15px_rgba(59,130,246,0.5)]"></div>
-              <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-3">1. Dynamic AI Routing</h3>
-              <p className="leading-relaxed">Rather than relying on a single generic LLM, we architected a router that delegates tasks to specialized models: <strong className="text-slate-900 dark:text-white">Groq Llama 4 Scout</strong> for sub-second dataset clustering, <strong className="text-slate-900 dark:text-white">Gemini</strong> for nuanced linguistic copywriting, and <strong className="text-slate-900 dark:text-white">FLUX</strong> for visual background generation. By splitting backend operations (Hugging Face) from our scalable frontend edge (Vercel), we eliminated compute bottlenecks.</p>
+              <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-3">1. The Grand Consolidation</h3>
+              <p className="leading-relaxed">Originally, our project was fragmented into two siloed tools: <strong>Persona Pilot</strong> (data science) and <strong>Spark Studio</strong> (creative generation). This caused massive UX friction. Our biggest engineering win was tearing down these silos and architecting a unified, single-screen Campaign Builder that fuses data upload, unsupervised clustering, and generative asset creation into one fluid workflow.</p>
+            </div>
+
+            <div className="relative group">
+              <div className="absolute -left-[43px] top-1.5 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-900 border-[3px] border-purple-500 group-hover:scale-125 transition-transform shadow-[0_0_15px_rgba(168,85,247,0.5)]"></div>
+              <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-3">2. Data Generalisation Engine</h3>
+              <p className="leading-relaxed">To ensure our platform wasn't rigidly tied to one use case, we engineered it to be highly adaptable. We aggressively tested our backend across two completely distinct datasets: Mental Health & Wellbeing, and Retail RFM Sales. We architected a dynamic Insights Dashboard that seamlessly adapts its visualisations and segmentation models to fit whatever dataset is uploaded.</p>
             </div>
 
             <div className="relative group">
               <div className="absolute -left-[43px] top-1.5 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-900 border-[3px] border-orange-500 group-hover:scale-125 transition-transform shadow-[0_0_15px_rgba(249,115,22,0.5)]"></div>
-              <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-3">2. Asynchronous UI Compositing</h3>
-              <p className="leading-relaxed">A major hurdle with image generation models (like FLUX) is their notorious inability to render legible, professional typography. Rather than relying on the AI to hardcode text onto images, we engineered an asynchronous compositing pipeline. We prompt the AI strictly for visuals, whilst using a custom <strong className="text-slate-900 dark:text-white">html2canvas</strong> engine to mathematically flatten crisp, pixel-perfect React DOM text over the image before final export.</p>
+              <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-3">3. Asynchronous UI Compositing</h3>
+              <p className="leading-relaxed">A major hurdle with image generation models (like FLUX) is their notorious inability to render legible, professional typography. Rather than relying on the AI to hallucinate text onto images, we engineered an asynchronous compositing pipeline. We prompt the AI strictly for visual backgrounds, whilst using a custom <strong className="text-slate-900 dark:text-white">html2canvas</strong> engine to mathematically flatten crisp, pixel-perfect React DOM text over the image before final export.</p>
             </div>
 
             <div className="relative group">
               <div className="absolute -left-[43px] top-1.5 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-900 border-[3px] border-emerald-500 group-hover:scale-125 transition-transform shadow-[0_0_15px_rgba(16,185,129,0.5)]"></div>
-              <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-3">3. Bespoke Data Engineering</h3>
-              <p className="leading-relaxed">A live K-Means algorithm is only as good as its pipeline. We didn't just upload pristine variables; we built dedicated Python architectures offline to handle aggressive <strong className="text-slate-900 dark:text-white">data cleaning, missing value imputation, and Exploratory Data Analysis (EDA)</strong>. By structuring pure RFM (Recency, Frequency, Monetary) features offline, we guarantee our live clustering engine executes flawlessly against complex enterprise datasets.</p>
+              <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-3">4. FastAPI Multi-Agent Orchestration</h3>
+              <p className="leading-relaxed">Rather than relying on a single generic LLM, we architected a router that delegates tasks to specialized models: <strong className="text-slate-900 dark:text-white">Groq Llama 4 Scout</strong> for sub-second dataset clustering strategies, <strong className="text-slate-900 dark:text-white">Gemini 2.5 Flash</strong> for nuanced linguistic copywriting, and <strong className="text-slate-900 dark:text-white">FLUX</strong> for visuals. By moving this orchestration to a lightweight FastAPI backend, we eliminated frontend bottlenecks and achieved near-instant multi-modal generation.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. Architecture Diagram */}
+      {/* 6. New Architecture Diagram */}
       <section id="architecture" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-20 transition-colors duration-500">
         <div className="max-w-6xl w-full text-center mb-10">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">Architecture Flow</h2>
-          <p className="text-xl text-slate-500 dark:text-slate-400">A visual guide to parallel AI orchestration & Hosting.</p>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">System Architecture</h2>
+          <p className="text-xl text-slate-500 dark:text-slate-400">
+            A visual guide to our multimodal AI orchestration & predictive engine.
+          </p>
         </div>
 
-        <div className="w-full max-w-5xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 backdrop-blur-sm shadow-2xl overflow-hidden shadow-blue-500/5">
-          <MermaidDiagram chart={getArchChart(isDark)} isDark={isDark} />
+        <div className="w-full max-w-5xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 lg:p-16 shadow-2xl relative overflow-hidden flex flex-col items-center gap-10">
+
+          {/* Edge / Data */}
+          <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10 max-w-3xl">
+            <div className="px-8 py-4 bg-white dark:bg-slate-800 border-2 border-orange-500 rounded-2xl shadow-lg flex justify-center items-center gap-3">
+              <Database className="text-orange-500" size={24} />
+              <span className="font-black text-slate-900 dark:text-white text-lg">Offline Data Pipeline</span>
+            </div>
+            <div className="px-8 py-4 bg-white dark:bg-slate-800 border-2 border-blue-500 rounded-2xl shadow-lg flex justify-center items-center gap-3">
+              <LayoutTemplate className="text-blue-500" size={24} />
+              <span className="font-black text-slate-900 dark:text-white text-lg">React Frontend (UI)</span>
+            </div>
+          </div>
+
+          {/* Connectors Down */}
+          <div className="w-full max-w-3xl flex justify-around px-16 -my-6 relative z-0">
+            <div className="w-1 h-12 bg-orange-300 dark:bg-orange-800/50"></div>
+            <div className="w-1 h-12 bg-blue-300 dark:bg-blue-800/50"></div>
+          </div>
+
+          {/* The FastAPI Engine */}
+          <div className="w-full flex justify-center relative z-10">
+            <div className="w-full max-w-2xl px-8 py-6 bg-green-50 dark:bg-green-950/20 border-2 border-green-500 rounded-3xl shadow-xl flex flex-col items-center gap-4">
+              <div className="flex items-center gap-3 mb-2">
+                <Server className="text-green-500" size={24} />
+                <span className="font-black text-slate-900 dark:text-white text-xl">FastAPI Orchestrator</span>
+              </div>
+              <div className="flex flex-wrap justify-center gap-3">
+                <span className="px-3 py-1.5 bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 text-xs font-bold rounded-lg uppercase tracking-widest">JSON Payloads</span>
+                <span className="px-3 py-1.5 bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 text-xs font-bold rounded-lg uppercase tracking-widest">Data Processing</span>
+                <span className="px-3 py-1.5 bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 text-xs font-bold rounded-lg uppercase tracking-widest">K-Means Clustering</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Split Connectors Down */}
+          <div className="w-full max-w-2xl flex justify-between px-16 -my-6 relative z-0">
+            <div className="w-1 h-12 bg-green-300 dark:bg-green-800/50"></div>
+            <div className="w-1 h-12 bg-green-300 dark:bg-green-800/50"></div>
+            <div className="w-1 h-12 bg-green-300 dark:bg-green-800/50"></div>
+          </div>
+
+          {/* AI / Output Layer */}
+          <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+            {/* Llama */}
+            <div className="px-6 py-5 bg-white dark:bg-slate-800 border-2 border-purple-500 rounded-2xl shadow-md flex flex-col items-center text-center gap-2">
+              <Cpu className="text-purple-500" size={24} />
+              <span className="font-bold text-slate-900 dark:text-white">Llama 4 (Groq)</span>
+              <span className="text-xs text-slate-500 uppercase font-bold tracking-widest">Marketing Strategy</span>
+            </div>
+            {/* Gemini */}
+            <div className="px-6 py-5 bg-white dark:bg-slate-800 border-2 border-indigo-500 rounded-2xl shadow-md flex flex-col items-center text-center gap-2">
+              <Bot className="text-indigo-500" size={24} />
+              <span className="font-bold text-slate-900 dark:text-white">Gemini 2.5 Flash</span>
+              <span className="text-xs text-slate-500 uppercase font-bold tracking-widest">Copy Generation</span>
+            </div>
+            {/* FLUX */}
+            <div className="px-6 py-5 bg-white dark:bg-slate-800 border-2 border-pink-500 rounded-2xl shadow-md flex flex-col items-center text-center gap-2">
+              <Sparkles className="text-pink-500" size={24} />
+              <span className="font-bold text-slate-900 dark:text-white">FLUX.1-schnell</span>
+              <span className="text-xs text-slate-500 uppercase font-bold tracking-widest">Image Assets</span>
+            </div>
+          </div>
+
         </div>
       </section>
 
-      {/* 7. The Roadmap */}
+
+
+      {/* 8. The Roadmap */}
       <section id="roadmap" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 relative bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 overflow-hidden transition-colors duration-500">
         <div className="absolute bottom-0 left-1/2 w-full max-w-4xl h-[400px] bg-indigo-900/5 dark:bg-indigo-900/10 rounded-full blur-[150px] -translate-x-1/2 pointer-events-none"></div>
         <div className="max-w-6xl w-full text-center mb-16 relative z-10">
@@ -419,26 +530,26 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
         <div className="max-w-5xl w-full grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
           <div className="bg-white dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-3xl p-10 flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300 shadow-xl dark:hover:shadow-2xl hover:shadow-blue-900/20">
             <div className="w-20 h-20 rounded-full bg-blue-500/10 flex items-center justify-center mb-8 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-              <Code2 size={40} />
+              <BellRing size={40} />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">1. A/B Testing Studio</h3>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">A native engine to auto-generate multiple variants (A/B matrices) of the same campaign target directly within the platform for immediate multi-variant downloads.</p>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">1. Telegram Pulse Alerts</h3>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">Automated anomaly detection that sends immediate push notifications to managers on Telegram when newly uploaded datasets reveal significant statistical shifts in high-risk behavioral clusters.</p>
           </div>
 
           <div className="bg-white dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-3xl p-10 flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300 shadow-xl dark:hover:shadow-2xl hover:shadow-purple-900/20">
             <div className="w-20 h-20 rounded-full bg-purple-500/10 flex items-center justify-center mb-8 text-purple-600 dark:text-purple-400 border border-purple-500/20">
-              <LineChart size={40} />
+              <LayoutDashboard size={40} />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">2. Data Lab</h3>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">A dedicated exploration tab allowing advanced operators to run bespoke exploratory queries and regression tests against their proprietary CSV sources.</p>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">2. Dynamic Dashboards</h3>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">Evolving our hardcoded React dashboard components into a generalized UI engine that automatically generates beautiful, interactive visualizations tailored to the unique schema of any dataset uploaded.</p>
           </div>
 
           <div className="bg-white dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-3xl p-10 flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300 shadow-xl dark:hover:shadow-2xl hover:shadow-emerald-900/20">
             <div className="w-20 h-20 rounded-full bg-emerald-500/10 flex items-center justify-center mb-8 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-              <Building2 size={40} />
+              <Send size={40} />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">3. Enterprise Ops</h3>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">Scaling up with collaborative multi-seat workspaces, permission layers, and comprehensive historical campaign analytics rollups.</p>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">3. Scheduled Social Publishing</h3>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">Integrate directly with social media APIs like Instagram, LinkedIn, and X so users can schedule and publish their generated campaign assets straight from the platform, closing the loop from idea to live campaign without leaving the app.</p>
           </div>
         </div>
 

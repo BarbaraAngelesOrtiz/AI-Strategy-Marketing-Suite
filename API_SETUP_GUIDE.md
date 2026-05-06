@@ -46,11 +46,11 @@ We utilize Hugging Face's serverless Inference API to instantly access the high-
 
 ---
 
-## 4. Telegram Bot (Campaign Preview & Pulse Monitor Alerts)
+## 4. Telegram Bot (Campaign Preview)
 
-The Telegram integration powers two features: sending generated campaign previews directly to your phone for approval, and delivering strategic Pulse Monitor alerts when a high-risk audience segment is detected in your dataset.
+The Telegram integration powers the omnichannel delivery of your generated campaigns, sending previews directly to your phone for approval before rollout.
 
-Each team member sets up their own private bot — it takes under 2 minutes.
+You can set up your own private bot to receive these messages — it takes under 2 minutes.
 
 ### Step 1 — Create your bot
 
