@@ -43,7 +43,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             Campaign Copilot
           </h1>
           <p className="text-xl md:text-3xl text-slate-600 dark:text-slate-300 font-light mb-12 tracking-wide">
-            Where <span className="text-slate-900 dark:text-white font-semibold">Audience Intelligence</span> meets <span className="text-slate-900 dark:text-white font-semibold">Creative Execution</span>.
+            Where <span className="text-slate-900 dark:text-white font-semibold">Brand Vision</span> meets <span className="text-slate-900 dark:text-white font-semibold">Creative Execution</span>.
           </p>
 
           <div className="flex flex-col items-center gap-6 mb-16">
@@ -89,17 +89,17 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 flex flex-col items-center text-center shadow-lg hover:-translate-y-2 transition-transform duration-300">
               <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800">SP</div>
               <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Sheetal Padmanabhan</h3>
-              <p className="text-blue-600 dark:text-blue-400 text-sm font-semibold uppercase tracking-widest mb-4">Engineer</p>
+              <p className="text-blue-600 dark:text-blue-400 text-sm font-semibold uppercase tracking-widest mb-4">Gen AI & Full Stack</p>
             </div>
             <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 flex flex-col items-center text-center shadow-lg hover:-translate-y-2 transition-transform duration-300">
               <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-purple-500 to-pink-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800">F</div>
               <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Fatimah Ujunwa</h3>
-              <p className="text-purple-600 dark:text-purple-400 text-sm font-semibold uppercase tracking-widest mb-4">Engineer</p>
+              <p className="text-purple-600 dark:text-purple-400 text-sm font-semibold uppercase tracking-widest mb-4">Telegram Bot & Integration</p>
             </div>
             <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 flex flex-col items-center text-center shadow-lg hover:-translate-y-2 transition-transform duration-300">
               <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800">B</div>
               <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Barbara Ortiz</h3>
-              <p className="text-emerald-600 dark:text-emerald-400 text-sm font-semibold uppercase tracking-widest mb-4">Engineer</p>
+              <p className="text-emerald-600 dark:text-emerald-400 text-sm font-semibold uppercase tracking-widest mb-4">Data Science & ML</p>
             </div>
           </div>
         </div>
@@ -113,17 +113,17 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               <span>The Disconnect</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900 dark:text-white leading-tight">
-              Marketing strategy is broken without data.
+              Translating vision into execution shouldn't be a bottleneck.
             </h2>
             <div className="space-y-6 text-lg text-slate-600 dark:text-slate-300">
               <p>
-                Marketing strategy and creative execution are fundamentally disconnected. Teams juggle massive spreadsheets for analysis while manually prompting creative AI in isolated silos.
+                Marketing teams often struggle to turn raw ideas into cohesive campaigns. Translating a product's unique value, target audience, and specific objectives into compelling creative assets usually requires juggling multiple tools, prompts, and platforms.
               </p>
               <p>
-                <strong>Campaign Copilot</strong> bridges this gap. It serves as a highly adaptable, generic marketing campaign generator that allows users to instantly craft strategy by selecting dynamic demographic, behavioral, and psychological factors.
+                <strong>Campaign Copilot</strong> bridges this gap. It serves as a comprehensive campaign generation engine designed to take your core requirements, from brand voice and specific objectives to target channels and visual aesthetics and instantly craft tailored marketing strategies.
               </p>
               <p>
-                But it goes a step further: by directly integrating raw CSV uploads, our platform automatically spins up unsupervised machine learning models to discover latent customer clusters, routing deep actionable data insights straight into the creative engine.
+                Whether you prefer to manually define these parameters or leverage our added data-upload feature to automatically extract insights from your customer datasets, we provide a seamless workflow that transforms your inputs directly into ready-to-publish assets.
               </p>
             </div>
           </div>
@@ -134,7 +134,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               The Unified Workflow
             </h3>
             <p className="text-slate-600 dark:text-slate-300 relative z-10 text-lg leading-relaxed">
-              Campaign Copilot solves this. We seamlessly combine granular audience data, cognitive psychological profiling, and multimodal AI orchestration to auto-generate personalized, ready-to-publish assets dynamically in one window.
+              Campaign Copilot solves this disconnect. By intuitively capturing your campaign objectives, audience details, and creative parameters, our multimodal AI orchestration dynamically generates personalised assets in a single, unified window.
             </p>
           </div>
         </div>
@@ -147,10 +147,10 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             <div className="absolute -top-20 -left-20 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl"></div>
             <h3 className="text-3xl font-semibold text-slate-900 dark:text-white mb-6 flex items-center gap-3 relative z-10">
               <Database className="text-indigo-500 dark:text-indigo-400" size={32} />
-              Data-Driven K-Means
+              Enterprise Data Mode
             </h3>
             <p className="text-slate-600 dark:text-slate-300 relative z-10 text-lg leading-relaxed mb-4">
-              Upload your customer CSV and hit analyze. Our backend spins up a highly optimized <strong className="text-slate-900 dark:text-white">k-means clustering model</strong>, automatically calculating the perfect 'k' via an elbow curve to discover true persona clusters native to your actual dataset.
+              For larger organizations with existing datasets, upload your customer CSV and hit analyse. As an added feature, our backend spins up a highly optimised <strong className="text-slate-900 dark:text-white">unsupervised learning model</strong> to discover true persona clusters native to your actual dataset, bypassing manual input.
             </p>
           </div>
           <div className="order-1 lg:order-2">
@@ -166,10 +166,10 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
                 A great tool shouldn't force you into a linear workflow. Our system dynamically morphs based on what you have.
               </p>
               <p>
-                <strong className="text-slate-900 dark:text-white">Manual Mode:</strong> Building from intuition? Just select your exact demographic fields, psychological traits, and target aesthetics on our dynamic form to generate assets on the fly.
+                <strong className="text-slate-900 dark:text-white">Manual Generation:</strong> The core of our platform. Simply describe your product, campaign objectives, audience, and creative details. You can even upload reference documents to automatically extract your brand's unique color profile and voice, bypassing predefined options to generate hyper-personalised assets on the fly.
               </p>
               <p>
-                <strong className="text-slate-900 dark:text-white">Data-Driven Mode:</strong> Let the math do the talking via automated clustering, turning raw rows into beautiful marketing assets in seconds.
+                <strong className="text-slate-900 dark:text-white">Data-Driven Mode:</strong> An added layer of intelligence. Let the math do the talking via automated clustering, turning raw customer rows into targeted marketing assets in seconds.
               </p>
             </div>
           </div>
@@ -182,7 +182,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
           <div className="order-2 lg:order-1 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-indigo-500/20 rounded-3xl p-10 shadow-2xl">
             <h3 className="text-3xl font-semibold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
               <BrainCircuit className="text-indigo-500" size={32} />
-              Dynamic Predictive Insights
+              Dynamic Insights
             </h3>
             <p className="text-slate-600 dark:text-slate-300 text-lg mb-4">
               Our <strong>Insights Dashboard</strong> dynamically adapts to your data schema. Whether you are computing Retail RFM clusters or analyzing Mental Health survey patterns, the platform provides interactive metrics and segmentation tailored exactly to your dataset.
@@ -203,62 +203,65 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
         </div>
       </section>
 
-      {/* 2.7 DATA SCIENCE VALUE CHAIN - THE CORE ENGINE */}
+      {/* 2.7 THE ENTERPRISE DATA PIPELINE */}
       <section id="ds-pipeline" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-500">
         <div className="max-w-6xl w-full text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-sm mb-4">
-            <BrainCircuit size={16} />
-            <span>Technical Strategy</span>
+            <Database size={16} />
+            <span>Advanced Capabilities</span>
           </div>
-          <h2 className="text-4xl font-black text-slate-900 dark:text-white tracking-tight italic">The Data Science Value Chain</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white tracking-tight">The Enterprise Data Pipeline</h2>
+          <p className="text-lg text-slate-500 dark:text-slate-400 mt-4 max-w-3xl mx-auto">
+            For organisations utilising the Data-Driven Mode, our backend architecture handles the heavy lifting, from raw CSVs to actionable customer clusters.
+          </p>
         </div>
 
         <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-4 gap-6 relative">
 
           {/* STEP 1: ETL */}
-          <div className="bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-orange-500/50 transition-all shadow-sm">
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-orange-500/50 transition-all shadow-sm">
             <div className="w-12 h-12 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-4 text-orange-500 border border-orange-500/20">
               <Database size={24} />
             </div>
-            <h3 className="text-xl font-black mb-1 text-slate-900 dark:text-white">ETL Pipeline</h3>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 italic">Data Integrity</p>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            <h3 className="text-2xl font-bold mb-1 text-slate-900 dark:text-white">ETL Pipeline</h3>
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">Data Integrity</p>
+            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               Automated data engineering to transform raw sources into reliable assets through systematic cleaning and statistical imputation.
             </p>
           </div>
 
           {/* STEP 2: EDA */}
-          <div className="bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition-all shadow-sm">
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition-all shadow-sm">
             <div className="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-4 text-blue-500 border border-blue-500/20">
               <Search size={24} />
             </div>
-            <h3 className="text-xl font-black mb-1 text-slate-900 dark:text-white">EDA Discovery</h3>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 italic">Risk Drivers</p>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            <h3 className="text-2xl font-bold mb-1 text-slate-900 dark:text-white">EDA Discovery</h3>
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">Pattern Recognition</p>
+            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               Multivariate analysis to isolate key predictors and correlated variables that directly impact your target business metrics and campaign ROI.
             </p>
           </div>
 
           {/* STEP 3: MODELING */}
-          <div className="bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all shadow-sm">
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all shadow-sm">
             <div className="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-4 text-purple-500 border border-purple-500/20">
               <Cpu size={24} />
             </div>
-            <h3 className="text-xl font-black mb-1 text-slate-900 dark:text-white">Predictive ML</h3>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 italic">Interpretable AI (XAI)</p>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Robust predictive models (like Logistic Regression and K-Means) providing full transparency into the root causes of customer behavior and business risk.
+            <h3 className="text-2xl font-bold mb-1 text-slate-900 dark:text-white">Predictive ML</h3>
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">Unsupervised Learning</p>
+            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Robust models (like Logistic Regression and K-Means) providing full transparency into the root causes of customer behaviour and business risk.
             </p>
           </div>
 
           {/* STEP 4: ACTION */}
-          <div className="bg-slate-50 dark:bg-slate-950/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm">
+          <div className="bg-slate-50 dark:bg-slate-950/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm">
             <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-4 text-emerald-500 border border-emerald-500/20">
               <LayoutDashboard size={24} />
             </div>
-            <h3 className="text-xl font-black mb-1 text-slate-900 dark:text-white">Strategic ROI</h3>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 italic">Decision Support</p>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            <h3 className="text-2xl font-bold mb-1 text-slate-900 dark:text-white">Strategic ROI</h3>
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">Decision Support</p>
+            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               Integrated "What-If" simulations that translate complex science into high-impact human and commercial decisions.
             </p>
           </div>
@@ -270,7 +273,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
       <section id="demo" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-500">
         <div className="max-w-6xl w-full text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">See It In Action</h2>
-          <p className="text-xl text-slate-500 dark:text-slate-400">Our 5-minute showcase of Campaign Copilot capabilities.</p>
+          <p className="text-xl text-slate-500 dark:text-slate-400">Our showcase of Campaign Copilot capabilities.</p>
         </div>
 
         <div className="w-full max-w-5xl aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 shadow-2xl relative group transition-transform hover:scale-[1.02] duration-500 ease-out">
@@ -314,7 +317,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             <div className="w-16 h-16 rounded-2xl bg-cyan-500/10 flex items-center justify-center mb-6 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
               <Globe size={32} />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Democratized Access</h3>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Democratised Access</h3>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">Designed for pure scale. Whether you are a solo home-business owner who doesn't know Photoshop, or an enterprise marketing team testing 50 variants a day, the platform automatically adapts to your exact skill level.</p>
           </div>
 
@@ -323,7 +326,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               <TrendingUp size={32} />
             </div>
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Immediate ROI</h3>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">Traditional campaigns require graphic designers, data analysts, and copywriters—taking weeks and thousands of dollars. We condense that exact pipeline into <strong>45 seconds</strong> for pennies in computational costs.</p>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">Traditional campaigns require graphic designers, data analysts, and copywriters, taking weeks and thousands of dollars. We condense that exact pipeline into <strong>45 seconds</strong> for pennies in computational costs.</p>
           </div>
 
           <div className="bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-10 flex flex-col items-start hover:-translate-y-2 transition-transform duration-300 shadow-xl hover:shadow-blue-900/20 hover:border-blue-500/30">
@@ -390,8 +393,8 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             </div>
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Data Science & Bot</h3>
             <ul className="space-y-4 text-slate-600 dark:text-slate-300 font-medium">
-              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> Logistic Regression</li>
               <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> K-Means Clustering</li>
+              <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> Logistic Regression</li>
               <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-orange-500"></span> Telegram Bot API</li>
             </ul>
           </div>
@@ -419,8 +422,8 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
 
             <div className="relative group">
               <div className="absolute -left-[43px] top-1.5 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-900 border-[3px] border-purple-500 group-hover:scale-125 transition-transform shadow-[0_0_15px_rgba(168,85,247,0.5)]"></div>
-              <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-3">2. Data Generalization Engine</h3>
-              <p className="leading-relaxed">To ensure our platform wasn't rigidly tied to one use case, we engineered it to be highly adaptable. We aggressively tested our backend across two completely distinct datasets: Mental Health & Wellbeing, and Retail RFM Sales. We architected a dynamic Insights Dashboard that seamlessly adapts its visualizations and segmentation models to fit whatever dataset is uploaded.</p>
+              <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-3">2. Data Generalisation Engine</h3>
+              <p className="leading-relaxed">To ensure our platform wasn't rigidly tied to one use case, we engineered it to be highly adaptable. We aggressively tested our backend across two completely distinct datasets: Mental Health & Wellbeing, and Retail RFM Sales. We architected a dynamic Insights Dashboard that seamlessly adapts its visualisations and segmentation models to fit whatever dataset is uploaded.</p>
             </div>
 
             <div className="relative group">
@@ -543,10 +546,10 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
 
           <div className="bg-white dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-3xl p-10 flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300 shadow-xl dark:hover:shadow-2xl hover:shadow-emerald-900/20">
             <div className="w-20 h-20 rounded-full bg-emerald-500/10 flex items-center justify-center mb-8 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-              <LineChart size={40} />
+              <Send size={40} />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">3. Predictive ROI Sandbox</h3>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">A simulation environment where marketers can input hypothetical ad spend and use historical campaign cluster data to predict conversion rates and revenue before launching.</p>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">3. Scheduled Social Publishing</h3>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">Integrate directly with social media APIs like Instagram, LinkedIn, and X so users can schedule and publish their generated campaign assets straight from the platform, closing the loop from idea to live campaign without leaving the app.</p>
           </div>
         </div>
 

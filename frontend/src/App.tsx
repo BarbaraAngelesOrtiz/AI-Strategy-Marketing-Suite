@@ -55,7 +55,7 @@ export default function App() {
           <div className="hidden md:flex items-center gap-4">
             <div className="h-4 w-[1px] bg-white/20"></div>
             <p className="text-[10px] text-slate-400 font-bold italic tracking-tight uppercase opacity-80">
-              Where audience intelligence meets creative execution.
+              Where brand vision meets creative execution.
             </p>
           </div>
         </div>
