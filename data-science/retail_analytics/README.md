@@ -15,11 +15,11 @@ retail_analytics/
 
 ## Technical Rationale & Marketing Logic
 
-The objective of this pipeline is to synthesize thousands of noisy transaction logs into clear, actionable customer profiles. The `01_retail_cleaning_eda.ipynb` notebook implements the following preprocessing steps:
+The objective of this pipeline is to synthesise thousands of noisy transaction logs into clear, actionable customer profiles. The `01_retail_cleaning_eda.ipynb` notebook implements the following preprocessing steps:
 
 ### 1. Handling Missing CustomerIDs (Filtering for Reach)
 - **Engineering Step:** Drop all records where `CustomerID` is null.
-- **Marketing Logic:** A core requirement of Campaign Copilot is delivering targeted marketing copy. Customers without a unique identifier represent non-attributable revenue (e.g., anonymous checkout); they cannot be targeted for personalized lifecycle campaigns.
+- **Marketing Logic:** A core requirement of Campaign Copilot is delivering targeted marketing copy. Customers without a unique identifier represent non-attributable revenue (e.g., anonymous checkout); they cannot be targeted for personalised lifecycle campaigns.
 
 ### 2. The RFM Feature Engineering Model
 We consolidate sparse transactional data into three core behavioral dimensions (Recency, Frequency, Monetary). 

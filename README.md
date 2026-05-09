@@ -2,7 +2,7 @@
 
 **Campaign Copilot** is a next-generation multimodal AI marketing suite designed to unify creative content generation and data-driven behavioral targeting into a single platform.
 
-By blending the power of advanced language models and image generation with robust data analysis, Campaign Copilot empowers marketers to craft hyper-personalized, high-converting ad copy and stunning visual assets in seconds.
+By blending the power of advanced language models and image generation with robust data analysis, Campaign Copilot empowers marketers to craft hyper-personalised, high-converting ad copy and stunning visual assets in seconds.
 
 ## Key Features
 
@@ -14,13 +14,13 @@ The platform features a single-screen, dynamic Campaign Builder wizard:
    - Transforms complex mathematical groupings into unique, targeted "AI Personas."
 2. **Step 2: Creative Execution**
    - Tailored for high-conversion visual ad generation (e.g., social media posts, email headers, posters).
-   - Generates hyper-personalized marketing copy customized to the exact behavioral traits of a specific persona segment.
-   - Dynamically leverages AI to write compelling copy based on a selected brand tone, strategic goal, and visual aesthetics.
+   - Generates hyper-personalised marketing copy customised to the exact behavioural traits of a specific persona segment.
+   - Dynamically leverages Native Multimodal AI to analyse uploaded Brand Voice PDFs and Aesthetic references, ensuring total brand alignment.
    - Outputs highly detailed image generation prompts that automatically trigger visual asset creation.
 3. **Data Insights Dashboard**
    - A dedicated analytical view to dive deep into discovered customer segments.
    - Dynamically adapts its visualizations based on the uploaded CSV dataset.
-   - Features robust EDA visualizations like K-Means distribution and feature significance.
+   - Features robust EDA visualisations like K-Means distribution and feature significance.
 4. **Telegram Campaign Preview**
    - Sends the generated campaign copy and visual creative directly to the manager's Telegram for mobile review and approval before rollout.
    - Real-time Chat ID verification — confirms the bot can reach the recipient before sending, catching invalid IDs immediately.
@@ -32,26 +32,26 @@ The platform features a single-screen, dynamic Campaign Builder wizard:
 To achieve this unification, we tackled four major technical hurdles:
 
 1. **The Grand Consolidation:** We tore down the silos between data science and creative generation, architecting a unified, single-screen Campaign Builder that fuses data upload, unsupervised clustering, and generative asset creation into one fluid workflow.
-2. **Data Generalization Engine:** We engineered the backend to be highly adaptable, aggressively testing it across distinct datasets (Mental Health & Retail RFM). The dynamic Insights Dashboard seamlessly adapts its visualizations and segmentation models to fit whatever dataset is uploaded.
+2. **Data Generalisation Engine:** We engineered the backend to be highly adaptable, aggressively testing it across distinct datasets (Mental Health & Retail RFM). The dynamic Insights Dashboard seamlessly adapts its visualisations and segmentation models to fit whatever dataset is uploaded.
 3. **Asynchronous UI Compositing:** Image generation models (like FLUX) struggle with typography. We engineered an asynchronous compositing pipeline using a custom `html2canvas` engine to mathematically flatten crisp, pixel-perfect React DOM text over the AI-generated image before final export.
-4. **FastAPI Multi-Agent Orchestration:** We architected a router that delegates tasks to specialized models: Groq Llama 4 Scout for sub-second dataset clustering strategies, Gemini 2.5 Flash for nuanced linguistic copywriting, and FLUX for visuals.
+4. **Multimodal AI Orchestration:** We architected a router that delegates tasks to specialised models: Groq Llama 4 Scout for sub-second behavioural clustering, Gemini 2.5 Flash as a unified 'Native Multimodal' brain for linguistic and visual analysis, and FLUX for imagery.
 
 ## Tech Stack
 
-The project utilizes a modern, split-architecture full-stack design separated into distinct `/frontend` and `/backend` directories:
+The project utilises a modern, split-architecture full-stack design separated into distinct `/frontend` and `/backend` directories:
 
 **Frontend (inside `/frontend`)**
 *   **React 18** & **Vite**
 *   **TypeScript** for robust typing.
 *   **Tailwind CSS** & **Lucide React** for modern, responsive glassmorphic UI design.
-*   **Recharts** for intuitive data visualization.
+*   **Recharts** for intuitive data visualisation.
 *   **html2canvas** for precise front-end text compositing, eliminating AI-generated text gibberish on creative assets.
 
 **Backend (inside `/backend`)**
 *   **FastAPI** for high-performance, asynchronous REST API endpoints.
 *   **SQLModel / SQLite** (`campaigns.db`) for lightweight, structured campaign storage.
 *   **Python AI Stack:**
-    *   **Google Gemini SDK:** Core marketing copy generation (Gemini 2.5 Flash).
+    *   **Google Gemini SDK:** Native Multimodal engine for Brand Voice analysis and Copy generation (Gemini 2.5 Flash).
     *   **Groq (Meta Llama 4 Scout 17B):** Data analysis, identifying behavioral clusters from CSV, and generating persona descriptions.
     *   **Hugging Face (FLUX.1-schnell):** High-quality text-to-image generation for campaign assets.
 *   **Data Science Stack:** **Pandas**, **Scikit-learn** (KMeans/Silhouette Analysis), **Matplotlib/Seaborn** for behavioral clustering and PCA mapping.
@@ -112,17 +112,17 @@ The project utilizes a modern, split-architecture full-stack design separated in
 2. It sends JSON payloads via REST to the **FastAPI Backend**.
 3. The Backend dynamically routes the request:
    - If raw data is provided, it processes optimal behavioral clusters via **Scikit-learn** and queries **Groq's Meta Llama 4 Scout 17B model** to establish human-readable identities.
-   - It orchestrates a master prompt combining user constraints, data insights, and strict format rules, sending it to the **Google Gemini API** (Gemini 2.5 Flash).
+   - It orchestrates a master multimodal prompt combining user constraints, data insights, and raw Brand Voice/Aesthetic references, sending it to **Gemini 2.5 Flash**.
    - If visual generation is requested, the backend parses the Gemini output for a strict image prompt and invokes the **Hugging Face Inference Client** to generate an image via FLUX.1-schnell.
 4. The backend securely saves the campaign to the local **SQLite database** and returns the enriched data, generated copy, and a base FLUX image to the frontend.
 5. The **React Compositing Engine** uses `html2canvas` to overlay crisp, accurate Typography directly onto the FLUX background, allowing users to download a flawless, gibberish-free final image.
 
 ## Cloud Deployment & CI/CD
 
-Campaign Copilot utilizes a fully automated, split-architecture deployment pipeline:
+Campaign Copilot utilises a fully automated, split-architecture deployment pipeline:
 
 1.  **Frontend (Vercel):** The React application is deployed on Vercel. Pushes to the GitHub `main` branch automatically trigger a new Vite build. The frontend uses a dynamic environment variable (`VITE_API_URL`) to seamlessly route requests to the live backend.
-2.  **Backend (Hugging Face Spaces):** The FastAPI server is containerized using Docker and hosted on Hugging Face Spaces. The repository utilizes the `backend/Dockerfile` to build the Python backend automatically upon every GitHub push.
+2.  **Backend (Hugging Face Spaces):** The FastAPI server is containerised using Docker and hosted on Hugging Face Spaces. The repository utilises the `backend/Dockerfile` to build the Python backend automatically upon every GitHub push.
 3.  **CORS & Security:** The backend explicitly whitelists the frontend URL via FastAPI's CORSMiddleware, ensuring secure cross-origin resource sharing.
 
 ## Testing the Platform with Sample Datasets

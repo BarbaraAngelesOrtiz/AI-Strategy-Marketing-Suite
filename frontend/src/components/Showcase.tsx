@@ -19,10 +19,15 @@ import {
   LayoutDashboard,
   BellRing,
   Bot,
-  GitBranch,
-  Workflow
+  GitBranch
 } from 'lucide-react';
-import { useEffect } from 'react';
+
+const TEAM_IMAGES = {
+  sheetal: "https://media.licdn.com/dms/image/v2/D5603AQHHGtvFv5TD6Q/profile-displayphoto-scale_400_400/B56ZeZvPzpHQAg-/0/1750630989450?e=1779926400&v=beta&t=ajzwLWA8LSY9bwG9MSqaVgzNWAHSt8sypa4cyX6HiyA",
+  fatima: "https://media.licdn.com/dms/image/v2/D4E03AQEuJbQop863qQ/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1709975875523?e=1779926400&v=beta&t=ZRuuQVdjR-OAkOOoy0c4nxeSMdjOxDvYVO4PaL0yqEM",
+  barbara: "https://media.licdn.com/dms/image/v2/D4E03AQFJXLUq67K3-A/profile-displayphoto-shrink_400_400/B4EZRN0l9XGcAg-/0/1736472420943?e=1779926400&v=beta&t=Y8uIDA8j5wazS2fAFIp1Lf6OnlDVoQmcWD9fS1FiPOo",
+  mentor: "https://media.licdn.com/dms/image/v2/D4E03AQEmC41eFhdy8g/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1692388328592?e=1779926400&v=beta&t=CXx-FPn1mKztlAQqphZZ9ldtS0fJl7GnmBi8qLRVGgQ"
+};
 
 export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
 
@@ -67,6 +72,8 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
         </div>
       </section>
 
+
+
       {/* 2. Meet the Team */}
       <section id="team" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 relative bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-20 transition-colors duration-500">
         <div className="max-w-6xl w-full text-center mb-16">
@@ -78,7 +85,10 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
           {/* Mentor */}
           <div className="flex justify-center">
             <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 flex flex-col items-center text-center shadow-lg hover:-translate-y-2 transition-transform duration-300 w-full max-w-sm">
-              <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-orange-500 to-amber-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800">M</div>
+              <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-orange-500 to-amber-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800 overflow-hidden relative">
+                {TEAM_IMAGES.mentor && <img src={TEAM_IMAGES.mentor} alt="Meghana Rathi" className="w-full h-full object-cover z-10" onError={(e) => (e.currentTarget.style.display = 'none')} />}
+                <span className="absolute">M</span>
+              </div>
               <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Meghana Rathi</h3>
               <p className="text-orange-600 dark:text-orange-400 text-sm font-semibold uppercase tracking-widest mb-4">Mentor</p>
             </div>
@@ -87,17 +97,26 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
           {/* Team Members */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 flex flex-col items-center text-center shadow-lg hover:-translate-y-2 transition-transform duration-300">
-              <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800">SP</div>
+              <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800 overflow-hidden relative">
+                {TEAM_IMAGES.sheetal && <img src={TEAM_IMAGES.sheetal} alt="Sheetal Padmanabhan" className="w-full h-full object-cover z-10" onError={(e) => (e.currentTarget.style.display = 'none')} />}
+                <span className="absolute">SP</span>
+              </div>
               <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Sheetal Padmanabhan</h3>
               <p className="text-blue-600 dark:text-blue-400 text-sm font-semibold uppercase tracking-widest mb-4">Gen AI & Full Stack</p>
             </div>
             <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 flex flex-col items-center text-center shadow-lg hover:-translate-y-2 transition-transform duration-300">
-              <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-purple-500 to-pink-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800">F</div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Fatimah Ujunwa</h3>
+              <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-purple-500 to-pink-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800 overflow-hidden relative">
+                {TEAM_IMAGES.fatima && <img src={TEAM_IMAGES.fatima} alt="Fatima Ujunwa" className="w-full h-full object-cover z-10" onError={(e) => (e.currentTarget.style.display = 'none')} />}
+                <span className="absolute">F</span>
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Fatima Ujunwa</h3>
               <p className="text-purple-600 dark:text-purple-400 text-sm font-semibold uppercase tracking-widest mb-4">Telegram Bot & Integration</p>
             </div>
             <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 flex flex-col items-center text-center shadow-lg hover:-translate-y-2 transition-transform duration-300">
-              <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800">B</div>
+              <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white text-3xl font-black mb-6 shadow-xl ring-4 ring-white dark:ring-slate-800 overflow-hidden relative">
+                {TEAM_IMAGES.barbara && <img src={TEAM_IMAGES.barbara} alt="Barbara Ortiz" className="w-full h-full object-cover z-10" onError={(e) => (e.currentTarget.style.display = 'none')} />}
+                <span className="absolute">B</span>
+              </div>
               <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Barbara Ortiz</h3>
               <p className="text-emerald-600 dark:text-emerald-400 text-sm font-semibold uppercase tracking-widest mb-4">Data Science & ML</p>
             </div>
@@ -150,7 +169,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               Enterprise Data Mode
             </h3>
             <p className="text-slate-600 dark:text-slate-300 relative z-10 text-lg leading-relaxed mb-4">
-              For larger organizations with existing datasets, upload your customer CSV and hit analyse. As an added feature, our backend spins up a highly optimised <strong className="text-slate-900 dark:text-white">unsupervised learning model</strong> to discover true persona clusters native to your actual dataset, bypassing manual input.
+              For organisations with existing datasets, upload your customer CSV and hit analyse. As an added feature, our backend spins up a highly optimised <strong className="text-slate-900 dark:text-white">unsupervised learning model</strong> to discover **Audience Segments** native to your actual dataset, bypassing manual input.
             </p>
           </div>
           <div className="order-1 lg:order-2">
@@ -166,10 +185,10 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
                 A great tool shouldn't force you into a linear workflow. Our system dynamically morphs based on what you have.
               </p>
               <p>
-                <strong className="text-slate-900 dark:text-white">Manual Generation:</strong> The core of our platform. Simply describe your product, campaign objectives, audience, and creative details. You can even upload reference documents to automatically extract your brand's unique color profile and voice, bypassing predefined options to generate hyper-personalised assets on the fly.
+                <strong className="text-slate-900 dark:text-white">Manual Generation:</strong> The core of our platform. Simply define your Campaign Subject, strategic objectives, and audience. You can even upload full brand guidelines or aesthetic references to trigger our Native Multimodal analysis, ensuring hyper-personalised assets that adhere to your specific brand voice.
               </p>
               <p>
-                <strong className="text-slate-900 dark:text-white">Data-Driven Mode:</strong> An added layer of intelligence. Let the math do the talking via automated clustering, turning raw customer rows into targeted marketing assets in seconds.
+                <strong className="text-slate-900 dark:text-white">Data-Driven Mode:</strong> An added layer of intelligence. Let the math do the talking via automated segmentation, turning raw customer rows into **Audience Segments** in seconds.
               </p>
             </div>
           </div>
@@ -185,7 +204,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               Dynamic Insights
             </h3>
             <p className="text-slate-600 dark:text-slate-300 text-lg mb-4">
-              Our <strong>Insights Dashboard</strong> dynamically adapts to your data schema. Whether you are computing Retail RFM clusters or analyzing Mental Health survey patterns, the platform provides interactive metrics and segmentation tailored exactly to your dataset.
+              Our <strong>Insights Dashboard</strong> dynamically adapts to your data schema. Whether you are computing Retail RFM clusters or analysing Mental Health survey patterns, the platform provides interactive metrics and segmentation tailored exactly to your dataset.
             </p>
           </div>
           <div className="order-1 lg:order-2">
@@ -197,7 +216,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               Data as a Strategic Asset.
             </h2>
             <p className="text-lg text-slate-600 dark:text-slate-300">
-              Go beyond simple vanity metrics. Use pre-defined business cohorts to simulate how strategic changes impact your distinct personas in real-time, instantly routing those insights into the Campaign Builder.
+              Go beyond simple vanity metrics. Use business cohorts to simulate how strategic changes impact your distinct personas in real-time, instantly routing those insights into the Campaign Builder.
             </p>
           </div>
         </div>
@@ -236,21 +255,21 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               <Search size={24} />
             </div>
             <h3 className="text-2xl font-bold mb-1 text-slate-900 dark:text-white">EDA Discovery</h3>
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">Pattern Recognition</p>
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">Visual Intelligence</p>
             <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Multivariate analysis to isolate key predictors and correlated variables that directly impact your target business metrics and campaign ROI.
+              Automated exploratory analysis that dynamically maps your data schema to isolate key predictors and behavioral drivers.
             </p>
           </div>
 
           {/* STEP 3: MODELING */}
-          <div className="bg-slate-50 dark:bg-slate-950/50 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all shadow-sm">
+          <div className="bg-slate-50 dark:bg-slate-950/80 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all shadow-sm">
             <div className="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-4 text-purple-500 border border-purple-500/20">
-              <Cpu size={24} />
+              <BrainCircuit size={24} />
             </div>
-            <h3 className="text-2xl font-bold mb-1 text-slate-900 dark:text-white">Predictive ML</h3>
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">Unsupervised Learning</p>
+            <h3 className="text-2xl font-bold mb-1 text-slate-900 dark:text-white">Persona Modeling</h3>
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">Hybrid Methodology</p>
             <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Robust models (like Logistic Regression and K-Means) providing full transparency into the root causes of customer behaviour and business risk.
+              Employing a strategic mix of unsupervised clustering and statistical regression to extract native customer personas from any uploaded dataset.
             </p>
           </div>
 
@@ -269,37 +288,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
         </div>
       </section>
 
-      {/* 3. Product Demo */}
-      <section id="demo" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-500">
-        <div className="max-w-6xl w-full text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">See It In Action</h2>
-          <p className="text-xl text-slate-500 dark:text-slate-400">Our showcase of Campaign Copilot capabilities.</p>
-        </div>
 
-        <div className="w-full max-w-5xl aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 shadow-2xl relative group transition-transform hover:scale-[1.02] duration-500 ease-out">
-          <div className="h-10 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-center px-4 gap-2">
-            <div className="flex gap-1.5">
-              <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
-              <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-              <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
-            </div>
-            <div className="ml-4 flex-1 flex justify-center">
-              <div className="bg-slate-200 dark:bg-slate-900 text-xs text-slate-600 dark:text-slate-500 px-4 py-1.5 rounded-md w-1/2 text-center truncate font-mono">
-                app.campaigncopilot.ai/demo
-              </div>
-            </div>
-          </div>
-          <div className="absolute inset-0 top-10 flex flex-col items-center justify-center bg-gradient-to-b from-white dark:from-slate-900 to-slate-100 dark:to-slate-950">
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-
-            <div className="z-10 w-24 h-24 bg-blue-600/90 hover:bg-blue-500 rounded-full flex items-center justify-center mb-6 shadow-[0_0_50px_rgba(37,99,235,0.5)] group-hover:scale-110 transition-all cursor-pointer">
-              <MonitorPlay size={48} className="text-white ml-2" />
-            </div>
-            <h3 className="z-10 text-3xl font-semibold text-slate-900 dark:text-white mb-2 tracking-tight">Watch Demo Video</h3>
-            <p className="z-10 text-slate-500 dark:text-slate-400 font-medium">(Embed 5-8 minute presentation here)</p>
-          </div>
-        </div>
-      </section>
 
       {/* 3.5 The Business Impact */}
       <section id="impact" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-20 transition-colors duration-500">
@@ -334,7 +323,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               <Send size={32} />
             </div>
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Workflow Portability</h3>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">We integrated a dedicated <strong>Telegram Bot</strong> into the core pipeline. Managers can push generated copy and visual assets directly to their mobile devices for rapid remote approval and immediate social forwarding.</p>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">We integrated a dedicated <strong>Telegram Bot</strong> into the core pipeline. Managers can push generated copy and visual assets directly to their mobile devices for rapid remote approval.</p>
           </div>
         </div>
       </section>
@@ -429,13 +418,13 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             <div className="relative group">
               <div className="absolute -left-[43px] top-1.5 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-900 border-[3px] border-orange-500 group-hover:scale-125 transition-transform shadow-[0_0_15px_rgba(249,115,22,0.5)]"></div>
               <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-3">3. Asynchronous UI Compositing</h3>
-              <p className="leading-relaxed">A major hurdle with image generation models (like FLUX) is their notorious inability to render legible, professional typography. Rather than relying on the AI to hallucinate text onto images, we engineered an asynchronous compositing pipeline. We prompt the AI strictly for visual backgrounds, whilst using a custom <strong className="text-slate-900 dark:text-white">html2canvas</strong> engine to mathematically flatten crisp, pixel-perfect React DOM text over the image before final export.</p>
+              <p className="leading-relaxed">A major hurdle with free AI image generation models (like FLUX) is their notorious inability to render legible, professional typography. Rather than relying on the AI to hallucinate text onto images, we engineered an asynchronous compositing pipeline. We prompt the AI strictly for visual backgrounds, whilst using a custom <strong className="text-slate-900 dark:text-white">html2canvas</strong> engine to mathematically flatten crisp, pixel-perfect React DOM text over the image before final export.</p>
             </div>
 
             <div className="relative group">
               <div className="absolute -left-[43px] top-1.5 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-900 border-[3px] border-emerald-500 group-hover:scale-125 transition-transform shadow-[0_0_15px_rgba(16,185,129,0.5)]"></div>
-              <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-3">4. FastAPI Multi-Agent Orchestration</h3>
-              <p className="leading-relaxed">Rather than relying on a single generic LLM, we architected a router that delegates tasks to specialized models: <strong className="text-slate-900 dark:text-white">Groq Llama 4 Scout</strong> for sub-second dataset clustering strategies, <strong className="text-slate-900 dark:text-white">Gemini 2.5 Flash</strong> for nuanced linguistic copywriting, and <strong className="text-slate-900 dark:text-white">FLUX</strong> for visuals. By moving this orchestration to a lightweight FastAPI backend, we eliminated frontend bottlenecks and achieved near-instant multi-modal generation.</p>
+              <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-3">4. Multimodal AI Orchestration</h3>
+              <p className="leading-relaxed">Rather than relying on a fragmented pipeline, we architected a high-fidelity router that delegates tasks to specialised models. We use <strong className="text-slate-900 dark:text-white">Groq Llama 4 Scout</strong> for sub-second behavioral clustering, while <strong className="text-slate-900 dark:text-white">Gemini 2.5 Flash</strong> serves as a unified Native Multimodal brain, simultaneously analysing brand voice PDFs, aesthetic color profiles, and linguistic strategy to output ready-to-use creative assets.</p>
             </div>
           </div>
         </div>
@@ -504,7 +493,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             <div className="px-6 py-5 bg-white dark:bg-slate-800 border-2 border-indigo-500 rounded-2xl shadow-md flex flex-col items-center text-center gap-2">
               <Bot className="text-indigo-500" size={24} />
               <span className="font-bold text-slate-900 dark:text-white">Gemini 2.5 Flash</span>
-              <span className="text-xs text-slate-500 uppercase font-bold tracking-widest">Copy Generation</span>
+              <span className="text-xs text-slate-500 uppercase font-bold tracking-widest">Multimodal & Copy</span>
             </div>
             {/* FLUX */}
             <div className="px-6 py-5 bg-white dark:bg-slate-800 border-2 border-pink-500 rounded-2xl shadow-md flex flex-col items-center text-center gap-2">
@@ -516,6 +505,8 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
 
         </div>
       </section>
+
+
 
 
 
@@ -541,7 +532,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               <LayoutDashboard size={40} />
             </div>
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">2. Dynamic Dashboards</h3>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">Evolving our hardcoded React dashboard components into a generalized UI engine that automatically generates beautiful, interactive visualizations tailored to the unique schema of any dataset uploaded.</p>
+            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">Evolving our hardcoded React dashboard components into a generalised UI engine that automatically generates beautiful, interactive visualisations tailored to the unique schema of any dataset uploaded.</p>
           </div>
 
           <div className="bg-white dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-3xl p-10 flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300 shadow-xl dark:hover:shadow-2xl hover:shadow-emerald-900/20">
@@ -552,6 +543,38 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed">Integrate directly with social media APIs like Instagram, LinkedIn, and X so users can schedule and publish their generated campaign assets straight from the platform, closing the loop from idea to live campaign without leaving the app.</p>
           </div>
         </div>
+
+        {/* 9. Product Demo */}
+        <section id="demo" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-500">
+          <div className="max-w-6xl w-full text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">See It In Action</h2>
+            <p className="text-xl text-slate-500 dark:text-slate-400">Our showcase of Campaign Copilot capabilities.</p>
+          </div>
+
+          <div className="w-full max-w-5xl aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 shadow-2xl relative group transition-transform hover:scale-[1.02] duration-500 ease-out">
+            <div className="h-10 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-center px-4 gap-2">
+              <div className="flex gap-1.5">
+                <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
+                <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
+              </div>
+              <div className="ml-4 flex-1 flex justify-center">
+                <div className="bg-slate-200 dark:bg-slate-900 text-xs text-slate-600 dark:text-slate-500 px-4 py-1.5 rounded-md w-1/2 text-center truncate font-mono">
+                  app.campaigncopilot.ai/demo
+                </div>
+              </div>
+            </div>
+            <div className="absolute inset-0 top-10 flex flex-col items-center justify-center bg-gradient-to-b from-white dark:from-slate-900 to-slate-100 dark:to-slate-950">
+              <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+
+              <div className="z-10 w-24 h-24 bg-blue-600/90 hover:bg-blue-500 rounded-full flex items-center justify-center mb-6 shadow-[0_0_50px_rgba(37,99,235,0.5)] group-hover:scale-110 transition-all cursor-pointer">
+                <MonitorPlay size={48} className="text-white ml-2" />
+              </div>
+              <h3 className="z-10 text-3xl font-semibold text-slate-900 dark:text-white mb-2 tracking-tight">Watch Demo Video</h3>
+              <p className="z-10 text-slate-500 dark:text-slate-400 font-medium">(Embed 5-8 minute presentation here)</p>
+            </div>
+          </div>
+        </section>
 
         <div className="mt-24 text-center relative z-10 w-full pt-10 border-t border-slate-200 dark:border-slate-800/50">
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Ready to execute?</h2>

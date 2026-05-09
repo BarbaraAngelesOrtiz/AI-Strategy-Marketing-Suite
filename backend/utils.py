@@ -85,7 +85,7 @@ def get_format_rules(selected_format: str):
         rules = "- Use a professional, thought-leadership tone.\n- You MUST include appropriate industry hashtags at the bottom."
         is_visual = True
     elif "Social Media" in selected_format:
-        rules = "- Keep it punchy and energetic.\n- You MUST heavily utilize emojis.\n- Include trending hashtags."
+        rules = "- Keep it punchy and energetic.\n- You MUST heavily utilise emojis.\n- Include trending hashtags."
         is_visual = True
     elif "Poster" in selected_format or "Flyer" in selected_format or "Print" in selected_format:
         rules = "- EXTREMELY MINIMAL TEXT.\n- Strictly provide just a line or 2 of text total. DO NOT write paragraphs."

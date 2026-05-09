@@ -1,7 +1,7 @@
 # Mental Health - Target & Feature Analysis
 # Author: Barbara Ortiz
 # Purpose:
-#   - Analyze multiple targets
+#   - Analyse multiple targets
 #   - Rank them statistically
 #   - Detect redundancy / overlap
 #   - Understand predictive structure

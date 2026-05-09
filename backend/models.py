@@ -20,11 +20,11 @@ class Campaign(SQLModel, table=True):
     textOverlay: str = Field(default="")
     customImagePrompt: str = Field(default="")
 
-    # Brand & Aesthetic Logic
-    toneMode: str = Field(default="preset")
-    tonePreset: str = Field(default="Professional")
-    toneSampleText: Optional[str] = Field(default=None)
-    toneFileBase64: Optional[str] = Field(default=None)
+    # Brand & Voice Logic
+    voiceMode: str = Field(default="preset")
+    voicePreset: str = Field(default="Professional")
+    voiceSampleText: Optional[str] = Field(default=None)
+    voiceFileBase64: Optional[str] = Field(default=None)
 
     colorMode: str = Field(default="preset")
     colorPreset: str = Field(default="Vibrant & Modern")

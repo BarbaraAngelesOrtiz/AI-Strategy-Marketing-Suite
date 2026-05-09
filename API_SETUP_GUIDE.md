@@ -6,8 +6,8 @@ Follow these step-by-step instructions to get your keys.
 
 ---
 
-## 1. Google Gemini API (Marketing Copy Generation)
-We utilize Google's Gemini 2.5 Flash model to orchestrate the master marketing copy because of its fast inference speeds and large context window.
+## 1. Google Gemini API (Strategic & Multimodal Analysis)
+We utilise Google's Gemini 2.5 Flash model as our primary multimodal engine. It orchestrates the master marketing copy while simultaneously analysing Brand Voice PDFs and Aesthetic references to ensure total creative alignment.
 
 1. Navigate to **[Google AI Studio](https://aistudio.google.com/)**.
 2. Sign in with your Google Workspace or standard Google account.
