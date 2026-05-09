@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Copy, Layers, Check, Zap, Upload, Download, Component, Info, Search, Users, PieChart, Database, FileText, ArrowRight, ArrowLeft, Send, MessageCircle, X, Shield, WifiOff, AlertTriangle, RefreshCw, KeyRound, Eye, EyeOff, Activity, LayoutDashboard, BarChart } from 'lucide-react';
+import { Copy, Layers, Check, Zap, Upload, Download, Component, Info, Search, Users, PieChart, Database, FileText, ArrowRight, ArrowLeft, Send, MessageCircle, X, Shield, WifiOff, AlertTriangle, RefreshCw, KeyRound, Eye, EyeOff, BarChart } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import html2canvas from 'html2canvas';
 import MentalHealthDashboard from './MentalHealthDashboard';
@@ -40,10 +40,10 @@ export default function CampaignBuilder() {
     format: 'Email Campaign',
     csvData: '',
     csvFileName: '',
-    toneMode: 'preset' as 'preset' | 'reference',
-    tonePreset: 'Professional',
-    toneSampleText: '',
-    toneFileBase64: '',
+    voiceMode: 'preset' as 'preset' | 'reference',
+    voicePreset: 'Professional',
+    voiceSampleText: '',
+    voiceFileBase64: '',
     colorMode: 'preset' as 'preset' | 'reference',
     colorPreset: 'Vibrant & Modern',
     colorImageBase64: '' as string,
@@ -59,7 +59,7 @@ export default function CampaignBuilder() {
 
   // Persona Data States
   const [availablePersonas, setAvailablePersonas] = useState<{ name: string, description: string }[]>([]);
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [isAnalysing, setIsAnalysing] = useState(false);
   const [chartImage, setChartImage] = useState('');
   const [enrichedCsv, setEnrichedCsv] = useState('');
 
@@ -124,24 +124,24 @@ export default function CampaignBuilder() {
   }, [telegramChatId]);
 
   // --- DATA ANALYSIS (PERSONA) ---
-  const handleAnalyze = async () => {
+  const handleAnalyse = async () => {
     if (!formData.csvData) return alert("Please upload a CSV dataset first.");
-    setIsAnalyzing(true);
+    setIsAnalysing(true);
     try {
       const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
-      const res = await fetch(`${API_BASE_URL}/api/persona/analyze`, {
+      const response = await fetch(`${API_BASE_URL}/api/persona/analyse`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ csvData: formData.csvData }),
       });
-      const data = await res.json();
+      const data = await response.json();
       setAvailablePersonas(data.personas);
       setChartImage(data.cluster_map);
       setEnrichedCsv(data.enriched_csv);
     } catch (e) {
       alert("Analysis failed. Ensure backend is running.");
     } finally {
-      setIsAnalyzing(false);
+      setIsAnalysing(false);
     }
   };
 
@@ -329,12 +329,12 @@ export default function CampaignBuilder() {
             {currentStep === 1 && (
               <div className="animate-in fade-in slide-in-from-right-4 duration-500 space-y-5">
                 <div>
-                  <FieldLabel text="Brand & Product Identity" tooltip="The exact name of the product, service, or brand you are promoting." required={true} />
-                  <input value={formData.productName} onChange={(e) => setFormData({ ...formData, productName: e.target.value })} placeholder="e.g., Artisan Ice Cream, CalmSpace Mental Health App" className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50 font-bold" />
+                  <FieldLabel text="Campaign Subject" tooltip="The exact name of the product, service, or brand you are promoting." required={true} />
+                  <input value={formData.productName} onChange={(e) => setFormData({ ...formData, productName: e.target.value })} placeholder="e.g., Lumina Coffee Co., Summer Baby Collection, or SEO Consulting" className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50 font-bold" />
                 </div>
 
                 <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-                  <FieldLabel text="Audience Dataset (Optional)" tooltip="Upload a CSV dataset to discover behavioral personas and personalize copy automatically." />
+                  <FieldLabel text="Audience Dataset (Optional)" tooltip="Upload a CSV dataset to discover behavioural personas and personalise copy automatically." />
                   <div className="flex gap-3">
                     <div className="flex-1 relative p-3 border-2 border-dashed border-blue-200 rounded-xl bg-white flex flex-col items-center justify-center hover:border-blue-400 transition-all cursor-pointer">
                       <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest flex items-center gap-2">
@@ -348,9 +348,14 @@ export default function CampaignBuilder() {
                           reader.readAsText(file);
                         }
                       }} />
+                      {formData.csvData && (
+                        <button onClick={(e) => { e.stopPropagation(); setFormData({ ...formData, csvData: '', csvFileName: '' }); setAvailablePersonas([]); }} className="absolute top-1 right-1 p-1 bg-slate-100 hover:bg-red-50 text-slate-400 hover:text-red-500 rounded-lg transition-colors z-20">
+                          <X size={12} />
+                        </button>
+                      )}
                     </div>
-                    <button onClick={handleAnalyze} disabled={!formData.csvData || isAnalyzing} className="px-5 bg-slate-900 text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-800 disabled:opacity-50 flex items-center gap-2 transition-colors">
-                      {isAnalyzing ? "Analyzing..." : <><Search size={14} /> Analyze</>}
+                    <button onClick={handleAnalyse} disabled={!formData.csvData || isAnalysing} className="px-5 bg-slate-900 text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-800 disabled:opacity-50 flex items-center gap-2 transition-colors">
+                      {isAnalysing ? "Analysing..." : <><Search size={14} /> Analyse</>}
                     </button>
                   </div>
 
@@ -380,10 +385,10 @@ export default function CampaignBuilder() {
                       <input value={formData.occasion} onChange={(e) => setFormData({ ...formData, occasion: e.target.value })} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500 mt-auto" placeholder="e.g., Easter, Black Friday, Workshop" />
                     </div>
                     <div className="flex flex-col justify-end">
-                      <FieldLabel text="AI-Discovered Micro-Clusters" tooltip="Who you are targeting. The AI uses unsupervised learning to find hidden cohorts. The more specific, the better the AI can tailor the copy." required={true} />
+                      <FieldLabel text="Audience Segments" tooltip="The specific groups of people you are targeting. In Manual Mode, you define these; in Enterprise Mode, the AI discovers hidden cohorts using unsupervised learning." required={true} />
                       {availablePersonas.length > 0 ? (
                         <select value={formData.targetAudience} onChange={(e) => setFormData({ ...formData, targetAudience: e.target.value })} className="w-full px-4 py-3 border-2 border-blue-500 rounded-xl bg-blue-50 font-bold text-blue-700 outline-none mt-auto">
-                          <option value="">Select AI Micro-Cluster...</option>
+                          <option value="">Select Audience Segment...</option>
                           {availablePersonas.map((p) => <option key={p.name} value={p.name}>{p.name}</option>)}
                         </select>
                       ) : (
@@ -451,7 +456,7 @@ export default function CampaignBuilder() {
                   ) : (
                     <div className="relative border-2 border-dashed border-slate-200 rounded-xl p-4 text-center bg-slate-50/50 hover:border-blue-400 transition-colors">
                       <Upload size={20} className="mx-auto mb-2 text-slate-400" />
-                      <p className="text-[10px] font-bold text-slate-600 uppercase">{formData.colorImageBase64 ? "Brand Image Loaded ✓" : "Upload Color Profile Reference"}</p>
+                      <p className="text-[10px] font-bold text-slate-600 uppercase">{formData.colorImageBase64 ? "Aesthetic Profile Loaded ✓" : "Upload Aesthetic Reference (PNG, JPG, WEBP)"}</p>
                       <input type="file" accept="image/*" className="absolute inset-0 opacity-0 cursor-pointer" onChange={(e) => {
                         const file = e.target.files?.[0];
                         if (file) {
@@ -460,32 +465,42 @@ export default function CampaignBuilder() {
                           reader.readAsDataURL(file);
                         }
                       }} />
+                      {formData.colorImageBase64 && (
+                        <button onClick={(e) => { e.stopPropagation(); setFormData({ ...formData, colorImageBase64: '' }); }} className="absolute top-2 right-2 p-1.5 bg-white hover:bg-red-50 text-slate-400 hover:text-red-500 rounded-lg shadow-sm transition-colors z-20">
+                          <X size={14} />
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>
 
                 <div className="pt-2 border-t border-slate-100">
-                  <FieldLabel text="Brand Voice & Personality" tooltip="Dictates the tone and vocabulary of the generated copy to match your brand's unique identity." />
+                  <FieldLabel text="Brand Voice & Identity" tooltip="Dictates the personality and vocabulary of the generated copy to match your brand's unique identity." />
                   <div className="flex gap-2 p-1 bg-slate-100 rounded-xl mb-3">
-                    <button onClick={() => setFormData({ ...formData, toneMode: 'preset' })} className={`flex-1 py-2 rounded-lg text-[10px] font-black transition-all ${formData.toneMode === 'preset' ? 'bg-white shadow-sm text-blue-600' : 'text-slate-500'}`}>PRESET</button>
-                    <button onClick={() => setFormData({ ...formData, toneMode: 'reference' })} className={`flex-1 py-2 rounded-lg text-[10px] font-black transition-all ${formData.toneMode === 'reference' ? 'bg-white shadow-sm text-blue-600' : 'text-slate-500'}`}>REFERENCE</button>
+                    <button onClick={() => setFormData({ ...formData, voiceMode: 'preset' })} className={`flex-1 py-2 rounded-lg text-[10px] font-black transition-all ${formData.voiceMode === 'preset' ? 'bg-white shadow-sm text-blue-600' : 'text-slate-500'}`}>PRESET</button>
+                    <button onClick={() => setFormData({ ...formData, voiceMode: 'reference' })} className={`flex-1 py-2 rounded-lg text-[10px] font-black transition-all ${formData.voiceMode === 'reference' ? 'bg-white shadow-sm text-blue-600' : 'text-slate-500'}`}>REFERENCE</button>
                   </div>
-                  {formData.toneMode === 'preset' ? (
-                    <select value={formData.tonePreset} onChange={(e) => setFormData({ ...formData, tonePreset: e.target.value })} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 font-bold outline-none">
+                  {formData.voiceMode === 'preset' ? (
+                    <select value={formData.voicePreset} onChange={(e) => setFormData({ ...formData, voicePreset: e.target.value })} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 font-bold outline-none">
                       <option>Professional</option><option>Bold & Aggressive</option><option>Witty & Playful</option><option>Empathetic & Soft</option><option>Luxury & Sophisticated</option>
                     </select>
                   ) : (
                     <div className="relative border-2 border-dashed border-slate-200 rounded-xl p-4 text-center bg-slate-50/50 hover:border-blue-400 transition-colors">
                       <Upload size={20} className="mx-auto mb-2 text-slate-400" />
-                      <p className="text-[10px] font-bold text-slate-600 uppercase">{formData.toneFileBase64 ? "Tone Guide Loaded ✓" : "Upload Tone Reference"}</p>
-                      <input type="file" className="absolute inset-0 opacity-0 cursor-pointer" onChange={(e) => {
+                      <p className="text-[10px] font-bold text-slate-600 uppercase">{formData.voiceFileBase64 ? "Guidelines Loaded ✓" : "Upload Voice Instructions (PDF, DOCX, TXT)"}</p>
+                      <input type="file" accept=".pdf,.doc,.docx,.txt" className="absolute inset-0 opacity-0 cursor-pointer" onChange={(e) => {
                         const file = e.target.files?.[0];
                         if (file) {
                           const reader = new FileReader();
-                          reader.onloadend = () => setFormData({ ...formData, toneFileBase64: reader.result as string });
+                          reader.onloadend = () => setFormData({ ...formData, voiceFileBase64: reader.result as string });
                           reader.readAsDataURL(file);
                         }
                       }} />
+                      {formData.voiceFileBase64 && (
+                        <button onClick={(e) => { e.stopPropagation(); setFormData({ ...formData, voiceFileBase64: '' }); }} className="absolute top-2 right-2 p-1.5 bg-white hover:bg-red-50 text-slate-400 hover:text-red-500 rounded-lg shadow-sm transition-colors z-20">
+                          <X size={14} />
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>
@@ -980,7 +995,7 @@ export default function CampaignBuilder() {
                 <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm">
                   <Database size={48} className="mx-auto text-slate-300 mb-4" />
                   <h3 className="text-xl font-black text-slate-800 uppercase tracking-tight mb-2">Data Insights</h3>
-                  <p className="text-sm text-slate-500 font-medium">A specialized dashboard for this dataset is currently being built.</p>
+                  <p className="text-sm text-slate-500 font-medium">A specialised dashboard for this dataset is currently being built.</p>
                 </div>
               )}
             </div>

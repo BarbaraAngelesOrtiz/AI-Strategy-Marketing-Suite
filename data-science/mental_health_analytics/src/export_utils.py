@@ -4,7 +4,7 @@
 #   - Automate the extraction of machine learning artifacts and statistical metadata.
 #   - Bridge the gap between predictive backend logic and Generative AI (GenAI) creative layers.
 #   - Standardize persona-based profiles to facilitate automated prompt engineering.
-#   - Export model coefficients as business-logic weights for personalized HR interventions.
+#   - Export model coefficients as business-logic weights for personalised HR interventions.
 
 import pandas as pd
 import json

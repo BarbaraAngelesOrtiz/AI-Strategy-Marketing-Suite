@@ -51,10 +51,10 @@ def on_startup():
 # ==========================================
 # 1. AUDIENCE INTELLIGENCE ENDPOINT 
 # ==========================================
-@app.post("/api/persona/analyze")
-def analyze_persona_data(data: dict):
+@app.post("/api/persona/analyse")
+def analyse_persona_data(data: dict):
     """
-    Analyzes uploaded CSV data to identify behavioral clusters.
+    Analyses uploaded CSV data to identify behavioural clusters.
     Used by CampaignBuilder to power 'Data-Driven' mode.
     """
     temp_groq_client = Groq(api_key=GROQ_KEY)
@@ -141,15 +141,15 @@ def campaign_builder_endpoint(campaign: Campaign):
 # ==========================================
 def run_campaign_logic(campaign: Campaign, role: str):
     try:
-        # TONE LOGIC
-        if campaign.toneMode == "reference" and campaign.toneFileBase64:
-            tone_instruction = "Ensure the tone matches the uploaded brand reference documentation perfectly."
+        # VOICE LOGIC
+        if campaign.voiceMode == "reference" and campaign.voiceFileBase64:
+            voice_instruction = "CRITICAL: Analyse the attached 'Brand Voice Instructions' file (PDF/Doc). This contains the strict rules for our brand's personality, vocabulary, and tone. Follow these instructions exactly."
         else:
-            tone_instruction = f"Use a {campaign.tonePreset} brand voice."
+            voice_instruction = f"Use a {campaign.voicePreset} brand voice."
 
         # COLOR LOGIC
         if campaign.colorMode == "reference" and campaign.colorImageBase64:
-            color_instruction = "Apply the specific aesthetic, lighting, and color palette from the provided brand reference image."
+            color_instruction = "CRITICAL: Analyse the attached 'Color Profile Reference' image. Extract its specific color hex codes, lighting, and composition 'skeleton'. Apply these exact visual traits to the IMAGE_PROMPT."
         else:
             color_instruction = f"Apply a {campaign.colorPreset} aesthetic."
 
@@ -170,13 +170,13 @@ def run_campaign_logic(campaign: Campaign, role: str):
                 We have clustered the user base into {best_k} statistical groups. Here are their trait averages:
                 {summary}
                 
-                CRITICAL INSTRUCTION: Analyze the '{campaign.targetAudience}' segment. Use the statistical clusters to personalize the copy based on these specific behavioral metrics.
+                CRITICAL INSTRUCTION: Analyse the '{campaign.targetAudience}' segment. Use the statistical clusters to personalise the copy based on these specific behavioural metrics.
                 """
             except Exception: pass
 
         # MASTER PROMPT
         prompt = f"""
-        Act as a Senior {role}. Expert in {actual_format}. {tone_instruction}
+        Act as a Senior {role}. Expert in {actual_format}. {voice_instruction}
         
         Product/Service: {campaign.productName}
         Target Audience Segment: {campaign.targetAudience}
@@ -200,12 +200,39 @@ def run_campaign_logic(campaign: Campaign, role: str):
             At the very end, write exactly:
             IMAGE_PROMPT: [High-resolution, commercial photography for {campaign.productName}. 
             The scene is a text-free composition featuring {scene_description}.
-            COLOR & ART DIRECTION: {color_instruction}.
+            COLOR, ART DIRECTION & COMPOSITION: {color_instruction}.
             CRITICAL: NO TEXT, LOGOS, OR WATERMARKS. Clean photographic canvas.]
             """
 
+        # MULTIMODAL PREPARATION
+        prompt_parts = [prompt]
+
+        # Attach Color Reference if exists
+        if campaign.colorMode == "reference" and campaign.colorImageBase64:
+            try:
+                header, encoded = campaign.colorImageBase64.split(",", 1)
+                mime_type = header.split(";")[0].split(":")[1]
+                prompt_parts.append({
+                    "mime_type": mime_type,
+                    "data": base64.b64decode(encoded)
+                })
+                prompt_parts[0] += "\n[File Attached: Color Profile Reference]"
+            except Exception: pass
+
+        # Attach Voice Reference if exists (PDF or Doc)
+        if campaign.voiceMode == "reference" and campaign.voiceFileBase64:
+            try:
+                header, encoded = campaign.voiceFileBase64.split(",", 1)
+                mime_type = header.split(";")[0].split(":")[1]
+                prompt_parts.append({
+                    "mime_type": mime_type,
+                    "data": base64.b64decode(encoded)
+                })
+                prompt_parts[0] += "\n[File Attached: Brand Voice Instructions]"
+            except Exception: pass
+
         model = genai.GenerativeModel(MODEL_GEMINI)
-        response = model.generate_content(prompt)
+        response = model.generate_content(prompt_parts)
         text_output = response.text
 
         # IMAGE PARSING & GENERATION

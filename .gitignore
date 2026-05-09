@@ -62,7 +62,6 @@ data-science/mental_health_analytics/images/
 # ==========================================
 # 🔮 Data Science: Future Scope
 # ==========================================
-# Ignore pipelines, models, and generative outputs
 data-science/mental_health_analytics/future_scope/data/processed/
 data-science/mental_health_analytics/future_scope/data/analysis/
 data-science/mental_health_analytics/future_scope/data/models/
