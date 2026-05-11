@@ -585,7 +585,7 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               >
                 {/* YouTube Thumbnail Background */}
                 <img
-                  src="https://img.youtube.com/vi/1iUbkUupeLw/maxresdefault.jpg"
+                  src="https://img.youtube.com/vi/DtnJDMi-FLY/maxresdefault.jpg"
                   alt="Demo Thumbnail"
                   className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-50 group-hover:scale-105 transition-all duration-700 ease-in-out"
                 />
