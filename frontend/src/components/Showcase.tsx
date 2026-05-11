@@ -22,10 +22,10 @@ import {
 } from 'lucide-react';
 
 const TEAM_IMAGES = {
-  sheetal: "https://media.licdn.com/dms/image/v2/D5603AQHHGtvFv5TD6Q/profile-displayphoto-scale_400_400/B56ZeZvPzpHQAg-/0/1750630989450?e=1779926400&v=beta&t=ajzwLWA8LSY9bwG9MSqaVgzNWAHSt8sypa4cyX6HiyA",
-  fatima: "https://media.licdn.com/dms/image/v2/D4E03AQEuJbQop863qQ/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1709975875523?e=1779926400&v=beta&t=ZRuuQVdjR-OAkOOoy0c4nxeSMdjOxDvYVO4PaL0yqEM",
-  barbara: "https://media.licdn.com/dms/image/v2/D4E03AQFJXLUq67K3-A/profile-displayphoto-shrink_400_400/B4EZRN0l9XGcAg-/0/1736472420943?e=1779926400&v=beta&t=Y8uIDA8j5wazS2fAFIp1Lf6OnlDVoQmcWD9fS1FiPOo",
-  mentor: "https://media.licdn.com/dms/image/v2/D4E03AQEmC41eFhdy8g/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1692388328592?e=1779926400&v=beta&t=CXx-FPn1mKztlAQqphZZ9ldtS0fJl7GnmBi8qLRVGgQ"
+  sheetal: "/team/sheetal.jpg",
+  fatima: "/team/fatima.jpg",
+  barbara: "/team/barbara.jpg",
+  mentor: "/team/meghana.jpg"
 };
 
 export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
