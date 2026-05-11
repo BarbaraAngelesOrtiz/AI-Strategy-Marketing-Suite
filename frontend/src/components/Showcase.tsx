@@ -1,8 +1,7 @@
+import { useState } from 'react';
 import {
-  Users,
   Code2,
   Cpu,
-  Layers,
   Sparkles,
   ArrowRight,
   MonitorPlay,
@@ -30,6 +29,8 @@ const TEAM_IMAGES = {
 };
 
 export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
+
+  const [isPlaying, setIsPlaying] = useState(false);
 
   const scrollToNext = (id: string) => {
     const el = document.getElementById(id);
@@ -132,25 +133,25 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
               <span>The Disconnect</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900 dark:text-white leading-tight">
-              Translating vision into execution shouldn't be a bottleneck.
+              Transforming brand vision into creative execution.
             </h2>
             <div className="space-y-6 text-lg text-slate-600 dark:text-slate-300">
               <p>
-                Marketing teams often struggle to turn raw ideas into cohesive campaigns. Translating a product's unique value, target audience, and specific objectives into compelling creative assets usually requires juggling multiple tools, prompts, and platforms.
+                Marketing teams often struggle to maintain brand consistency across fragmented tools. Translating a brand's unique voice, aesthetic, and strategic objectives into high-converting assets usually requires juggling multiple prompts, designers, and platforms.
               </p>
               <p>
-                <strong>Campaign Copilot</strong> bridges this gap. It serves as a comprehensive campaign generation engine designed to take your core requirements, from brand voice and specific objectives to target channels and visual aesthetics and instantly craft tailored marketing strategies.
+                <strong>Campaign Copilot</strong> is the solution. It is a unified creative engine designed to ingest your brand guidelines—from voice references to visual palettes—and instantly orchestrate production-ready campaigns.
               </p>
               <p>
-                Whether you prefer to manually define these parameters or leverage our added data-upload feature to automatically extract insights from your customer datasets, we provide a seamless workflow that transforms your inputs directly into ready-to-publish assets.
+                Whether you are manually defining a quick social promo or leveraging our added data-driven layer to discover audience segments from a CSV, our engine ensures that every word and every pixel is strategically aligned with your brand identity.
               </p>
             </div>
           </div>
           <div className="bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-blue-500/20 rounded-3xl p-10 shadow-2xl relative overflow-hidden backdrop-blur-md">
             <div className="absolute -top-20 -right-20 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl"></div>
             <h3 className="text-3xl font-semibold text-slate-900 dark:text-white mb-6 flex items-center gap-3 relative z-10">
-              <Layers className="text-blue-500 dark:text-blue-400" size={32} />
-              The Unified Workflow
+              <Sparkles className="text-blue-500 dark:text-blue-400" size={32} />
+              The Creative Orchestrator
             </h3>
             <p className="text-slate-600 dark:text-slate-300 relative z-10 text-lg leading-relaxed">
               Campaign Copilot solves this disconnect. By intuitively capturing your campaign objectives, audience details, and creative parameters, our multimodal AI orchestration dynamically generates personalised assets in a single, unified window.
@@ -545,46 +546,77 @@ export default function Showcase({ onLaunchApp }: { onLaunchApp: () => void }) {
         </div>
 
         {/* 9. Product Demo */}
-        <section id="demo" className="snap-start min-h-screen flex flex-col items-center justify-center px-6 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-500">
-          <div className="max-w-6xl w-full text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">See It In Action</h2>
-            <p className="text-xl text-slate-500 dark:text-slate-400">Our showcase of Campaign Copilot capabilities.</p>
+        {/* 9. Product Demo */}
+        <section id="demo" className="snap-start min-h-screen flex flex-col items-center justify-center px-4 md:px-10 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 transition-colors duration-500 py-20">
+          <div className="max-w-6xl w-full text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-sm mb-6">
+              <MonitorPlay size={16} />
+              <span>Product Showcase</span>
+            </div>
+            <h2 className="text-5xl md:text-7xl font-black mb-6 text-slate-900 dark:text-white tracking-tighter">See It In Action</h2>
+            <p className="text-xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">Take a deep dive into the Campaign Copilot workflow and see how we unify strategy and creativity.</p>
           </div>
 
-          <div className="w-full max-w-5xl aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 shadow-2xl relative group transition-transform hover:scale-[1.02] duration-500 ease-out">
-            <div className="h-10 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-center px-4 gap-2">
-              <div className="flex gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
-                <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-                <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
+          <div className="w-full max-w-6xl rounded-2xl overflow-hidden border border-slate-300 dark:border-slate-800 bg-[#0F172A] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] relative group transition-all duration-700 ease-out flex flex-col aspect-video">
+            {/* MacOS-Style Header */}
+            <div className="h-10 bg-slate-900/80 backdrop-blur-md flex items-center px-5 gap-3 z-20 shrink-0 border-b border-white/5">
+              <div className="flex gap-2">
+                <div className="w-3 h-3 rounded-full bg-[#FF5F56] shadow-inner"></div>
+                <div className="w-3 h-3 rounded-full bg-[#FFBD2E] shadow-inner"></div>
+                <div className="w-3 h-3 rounded-full bg-[#27C93F] shadow-inner"></div>
               </div>
-              <div className="ml-4 flex-1 flex justify-center">
-                <div className="bg-slate-200 dark:bg-slate-900 text-xs text-slate-600 dark:text-slate-500 px-4 py-1.5 rounded-md w-1/2 text-center truncate font-mono">
-                  app.campaigncopilot.ai/demo
+              <div className="flex-1 flex justify-center mr-12">
+                <div className="bg-white/5 text-[10px] text-slate-400 px-10 py-1 rounded-md text-center truncate font-medium tracking-tight border border-white/5">
+                  campaign-copilot-demo.mp4
                 </div>
               </div>
             </div>
-            <div className="absolute inset-0 top-10 flex flex-col items-center justify-center bg-gradient-to-b from-white dark:from-slate-900 to-slate-100 dark:to-slate-950">
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
 
-              <div className="z-10 w-24 h-24 bg-blue-600/90 hover:bg-blue-500 rounded-full flex items-center justify-center mb-6 shadow-[0_0_50px_rgba(37,99,235,0.5)] group-hover:scale-110 transition-all cursor-pointer">
-                <MonitorPlay size={48} className="text-white ml-2" />
-              </div>
-              <h3 className="z-10 text-3xl font-semibold text-slate-900 dark:text-white mb-2 tracking-tight">Watch Demo Video</h3>
-              <p className="z-10 text-slate-500 dark:text-slate-400 font-medium">(Embed 5-8 minute presentation here)</p>
+            {/* Video Area */}
+            <div className="flex-1 relative bg-slate-950 overflow-hidden">
+              {!isPlaying ? (
+                <div
+                  onClick={() => setIsPlaying(true)}
+                  className="absolute inset-0 z-10 flex flex-col items-center justify-center cursor-pointer group overflow-hidden"
+                >
+                  {/* YouTube Thumbnail Background */}
+                  <img
+                    src="https://img.youtube.com/vi/1iUbkUupeLw/maxresdefault.jpg"
+                    alt="Demo Thumbnail"
+                    className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-50 group-hover:scale-105 transition-all duration-700 ease-in-out"
+                  />
+
+                  {/* Overlay Gradient */}
+                  <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-[1px] group-hover:backdrop-blur-0 transition-all duration-500"></div>
+
+                  <div className="z-20 w-24 h-24 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center mb-6 shadow-2xl group-hover:scale-110 transition-all duration-500 border border-white/20">
+                    <MonitorPlay size={40} className="text-white fill-white/20 ml-1.5" />
+                  </div>
+                  <h3 className="z-20 text-3xl font-black text-white mb-2 tracking-tighter uppercase italic">Launch Demo</h3>
+                  <p className="z-20 text-white/50 text-[10px] font-bold uppercase tracking-[0.2em]">Play Video Demo</p>
+                </div>
+              ) : (
+                <iframe
+                  className="absolute inset-0 w-full h-full border-none"
+                  src="https://www.youtube.com/embed/1iUbkUupeLw?autoplay=1&rel=0&modestbranding=1"
+                  title="Campaign Copilot Demo"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                ></iframe>
+              )}
             </div>
           </div>
-        </section>
 
-        <div className="mt-24 text-center relative z-10 w-full pt-10 border-t border-slate-200 dark:border-slate-800/50">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Ready to execute?</h2>
-          <button
-            onClick={onLaunchApp}
-            className="px-8 py-3 bg-blue-600 dark:bg-white text-white dark:text-slate-950 font-bold rounded-full hover:bg-blue-500 dark:hover:bg-slate-200 transition-colors shadow-lg"
-          >
-            Open Campaign Copilot
-          </button>
-        </div>
+          <div className="mt-24 text-center relative z-10 w-full pt-10 border-t border-slate-200 dark:border-slate-800/50">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Ready to execute?</h2>
+            <button
+              onClick={onLaunchApp}
+              className="px-8 py-3 bg-blue-600 dark:bg-white text-white dark:text-slate-950 font-bold rounded-full hover:bg-blue-500 dark:hover:bg-slate-200 transition-colors shadow-lg"
+            >
+              Open Campaign Copilot
+            </button>
+          </div>
+        </section>
       </section>
 
     </div>

@@ -6,21 +6,20 @@ By blending the power of advanced language models and image generation with robu
 
 ## Key Features
 
-The platform features a single-screen, dynamic Campaign Builder wizard:
+The platform features a single-screen, dynamic Campaign Builder wizard designed for total creative control:
 
-1. **Step 1: Strategy & Audience Intelligence**
-   - Acts as an intelligent Growth Strategist.
-   - Accepts raw behavioral CSV data to dynamically cluster and identify user segments.
-   - Transforms complex mathematical groupings into unique, targeted "AI Personas."
-2. **Step 2: Creative Execution**
-   - Tailored for high-conversion visual ad generation (e.g., social media posts, email headers, posters).
-   - Generates hyper-personalised marketing copy customised to the exact behavioural traits of a specific persona segment.
-   - Dynamically leverages Native Multimodal AI to analyse uploaded Brand Voice PDFs and Aesthetic references, ensuring total brand alignment.
-   - Outputs highly detailed image generation prompts that automatically trigger visual asset creation.
+1. **Multimodal Campaign Builder**
+   - **Creative Execution:** Tailored for high-conversion visual ad generation (e.g., social media posts, email headers, posters).
+   - **Multimodal Brand Logic:** Dynamically leverages Native Multimodal AI (Gemini 2.5 Flash) to analyse uploaded Brand Voice PDFs and Aesthetic references, ensuring total brand alignment.
+   - **Hero Typography:** Outputs highly detailed visual assets with pixel-perfect React DOM text compositing, eliminating AI-generated text gibberish.
+   - **Distribution Intelligence:** Generates hyper-personalised marketing copy customised to specific distribution channels (LinkedIn, Socials, SMS).
+2. **Strategy & Audience Intelligence (Optional Layer)**
+   - **Data-Driven Personas:** Accepts raw behavioral CSV data to dynamically cluster and identify user segments using unsupervised learning.
+   - **Strategic Insights:** Transforms complex mathematical groupings into unique, targeted "AI Personas" that guide the creative engine.
 3. **Data Insights Dashboard**
    - A dedicated analytical view to dive deep into discovered customer segments.
    - Dynamically adapts its visualizations based on the uploaded CSV dataset.
-   - Features robust EDA visualisations like K-Means distribution and feature significance.
+   - Features robust EDA visualisations like K-Means distribution and PCA feature significance.
 4. **Telegram Campaign Preview**
    - Sends the generated campaign copy and visual creative directly to the manager's Telegram for mobile review and approval before rollout.
    - Real-time Chat ID verification — confirms the bot can reach the recipient before sending, catching invalid IDs immediately.
