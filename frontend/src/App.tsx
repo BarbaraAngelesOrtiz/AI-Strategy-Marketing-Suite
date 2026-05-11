@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Megaphone, Presentation } from 'lucide-react';
+import { Presentation } from 'lucide-react';
 import CampaignBuilder from './components/CampaignBuilder';
 import Showcase from './components/Showcase';
 
@@ -44,9 +44,9 @@ export default function App() {
       <nav className="bg-white/5 backdrop-blur-xl border-b border-white/10 px-8 py-5 flex items-center justify-between z-20">
         <div className="flex items-center gap-4">
           {/* Logo & Main Title */}
-          <div className="flex items-center gap-2">
-            <Megaphone className="text-blue-400 fill-blue-400/20" size={24} />
-            <h1 className="text-xl font-black text-white tracking-widest uppercase italic">
+          <div className="flex items-center gap-3">
+            <img src="/favicon.png" alt="Logo" className="w-8 h-8 object-contain translate-y-1" />
+            <h1 className="text-xl font-black text-white tracking-widest uppercase italic mt-1 leading-none">
               Campaign Copilot
             </h1>
           </div>
